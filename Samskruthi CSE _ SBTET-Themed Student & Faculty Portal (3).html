@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samskruthi CSE | SBTET-Themed Student & Faculty Portal</title>
+<!-- DEMO ONLY: sample attendance, marks, records and behaviour values are for demonstration. Replace with verified official records before production use. -->
+<style>
+:root{
+  --navy:#072f54;
+  --navy-mid:#0b3d70;
+  --blue:#0066b3;
+  --teal:#008b99;
+  --saffron:#e67e22;
+  --gold:#f59e0b;
+  --bg:#f2f6fb;
+  --card:#ffffff;
+  --ink:#16243b;
+  --muted:#5c6c82;
+  --line:#d8e2ef;
+  --green:#14804a;
+  --orange:#b45309;
+  --red:#c81e1e;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* SBTET Top Utility Bar */
+.utility-bar{
+  background:var(--navy);
+  color:#e2edf8;
+  padding:7px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12px;
+  border-bottom:2px solid var(--saffron);
+}
+.utility-left,.utility-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.font-btn{
+  background:#12487d;color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700
+}
+.font-btn:hover{background:var(--teal)}
+
+/* Institutional Masthead */
+.masthead{
+  background:#fff;
+  padding:12px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.emblem{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--navy-mid),var(--blue));
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 6px 16px rgba(7,47,84,.22);
+}
+.brand h1{margin:0;font-size:18px;color:var(--navy);letter-spacing:.2px;line-height:1.2}
+.brand .sub{font-size:12px;color:var(--muted);font-weight:600}
+.leaders{display:flex;gap:10px;flex-wrap:wrap}
+.leader-chip{
+  background:#f6f9fd;border:1px solid var(--line);border-radius:10px;
+  padding:6px 12px;text-align:left;min-width:155px;
+}
+.leader-chip strong{display:block;font-size:12.5px;color:var(--navy)}
+.leader-chip small{display:block;font-size:11px;color:var(--blue);font-weight:700}
+
+/* SBTET-style Main Navigation Bar */
+.navbar{
+  background:var(--navy-mid);
+  color:#fff;
+  padding:0 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  position:sticky;top:0;z-index:20;
+  box-shadow:0 4px 12px rgba(7,47,84,.18);
+}
+.nav-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.nav-item{position:relative}
+.nav-btn{
+  background:transparent;color:#eef5fc;padding:12px 12px;
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;
+  border-bottom:3px solid transparent;transition:.15s;
+}
+.nav-btn:hover,.nav-btn.active{background:#124d89;border-bottom-color:var(--gold);color:#fff}
+.dropdown{
+  display:none;position:absolute;top:100%;left:0;min-width:225px;
+  background:#fff;color:var(--ink);border:1px solid var(--line);
+  border-radius:0 0 10px 10px;box-shadow:0 12px 28px rgba(7,47,84,.18);z-index:30;
+  padding:6px;
+}
+.nav-item.open .dropdown{display:block}
+.dropdown button{
+  width:100%;text-align:left;background:transparent;color:var(--ink);
+  padding:8px 11px;border-radius:6px;font-size:13px;font-weight:600;
+}
+.dropdown button:hover{background:#eaf3fc;color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 0}
+.mobile-toggle{display:none;background:#124d89;color:#fff;padding:7px 11px;border-radius:7px;font-weight:700}
+
+/* Buttons */
+.btn{
+  background:var(--blue);color:#fff;padding:9px 14px;border-radius:8px;
+  font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 3px 10px rgba(0,102,179,.22);transition:.15s;
+}
+.btn:hover{background:#005294}
+.btn.teal{background:var(--teal)}
+.btn.teal:hover{background:#007380}
+.btn.saffron{background:var(--saffron)}
+.btn.saffron:hover{background:#cf6d17}
+.btn.navy{background:var(--navy)}
+.btn.secondary{background:#e9f2fc;color:var(--blue);box-shadow:none;border:1px solid #c9dff5}
+.btn.secondary:hover{background:#dcebfb}
+.btn.small{padding:6px 10px;font-size:12px}
+
+/* Ticker Bar */
+.ticker{
+  background:#e6f3fc;border-bottom:1px solid #c6e0f5;color:#0b4475;
+  padding:7px 4%;display:flex;align-items:center;gap:12px;overflow:hidden;font-size:12.5px;
+}
+.ticker-badge{
+  background:var(--saffron);color:#fff;padding:2px 9px;border-radius:4px;
+  font-weight:800;font-size:11px;text-transform:uppercase;flex-shrink:0;
+}
+.ticker-track{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;
+}
+
+/* Home Layout */
+.container{padding:24px 4%}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;align-items:stretch}
+.hero-banner{
+  background:linear-gradient(125deg,#073b63,#0066b3 58%,#008b99);
+  color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 10px 26px rgba(7,47,84,.18);position:relative;overflow:hidden;
+}
+.hero-banner::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:210px;height:210px;border-radius:50%;
+  background:rgba(255,255,255,.08);pointer-events:none;
+}
+.hero-banner .eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#bde3ff}
+.hero-banner h2{margin:8px 0 10px;font-size:clamp(24px,3vw,34px);line-height:1.15}
+.hero-banner p{margin:0 0 18px;color:#e4f1ff;max-width:600px;font-size:14px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+.notif-panel{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 6px 18px rgba(7,47,84,.06);
+}
+.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--bg);padding-bottom:10px;margin-bottom:10px}
+.panel-head h3{margin:0;font-size:16px;color:var(--navy)}
+.notif-list{display:flex;flex-direction:column;gap:9px}
+.notif-item{
+  padding:9px 11px;background:#f7fafe;border-left:3px solid var(--blue);border-radius:6px;font-size:12.5px;
+}
+.notif-item strong{display:block;color:var(--navy)}
+.notif-item small{color:var(--muted)}
+
+/* Sections & Grids */
+.section{margin-top:26px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:21px;color:var(--navy);border-left:4px solid var(--saffron);padding-left:10px}
+.sec-head p{margin:3px 0 0 14px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;
+  box-shadow:0 4px 14px rgba(7,47,84,.05);
+}
+.stat-card{display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--blue)}
+.stat-card .num{font-size:26px;font-weight:800;color:var(--navy);line-height:1.1;margin:4px 0}
+.iconbox{
+  width:42px;height:42px;border-radius:10px;background:#eaf3fc;color:var(--blue);
+  display:grid;place-items:center;font-size:19px;flex-shrink:0;
+}
+.muted{color:var(--muted)}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#eef3f8;color:#475569}
+.pill.green{background:#dcfce7;color:var(--green)}
+.pill.orange{background:#fef3c7;color:var(--orange)}
+.pill.red{background:#fee2e2;color:var(--red)}
+.pill.blue{background:#dbeafe;color:#1d4ed8}
+.pill.teal{background:#ccfbf1;color:#0f766e}
+
+/* Portal Shell (for the 14 separate webpages) */
+.portal-shell{
+  display:grid;grid-template-columns:250px 1fr;gap:18px;padding:22px 4%;min-height:70vh;
+}
+.sidebar{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;
+  height:max-content;position:sticky;top:64px;box-shadow:0 4px 14px rgba(7,47,84,.05);
+}
+.role-banner{
+  background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;
+  padding:12px;border-radius:9px;margin-bottom:12px;
+}
+.role-banner strong{display:block;font-size:14px}
+.role-banner small{font-size:11.5px;color:#cde7ff}
+.side-list{display:flex;flex-direction:column;gap:3px}
+.sidebtn{
+  width:100%;text-align:left;background:transparent;color:#334155;
+  padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.sidebtn:hover{background:#edf4fc;color:var(--blue)}
+.sidebtn.active{background:var(--blue);color:#fff}
+.content{min-width:0}
+
+/* Toolbar, Filters, Tables */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar h2{margin:0;font-size:22px;color:var(--navy)}
+.toolbar p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search,.input,.select,.textarea{
+  padding:9px 11px;border:1px solid #cbd7e6;border-radius:8px;background:#fff;color:var(--ink);outline:none;
+}
+.search{min-width:220px;flex:1;max-width:300px}
+.search:focus,.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,179,.12)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:700;color:#475569}
+
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#f4f8fc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:800}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#f9fcff}
+
+/* Attendance Cards & Charts */
+.att-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.att-card{
+  padding:15px;border-radius:10px;text-align:left;border:1px solid var(--line);background:#fff;transition:.15s;
+}
+.att-card:hover{transform:translateY(-2px)}
+.att-card strong{display:block;font-size:24px;color:var(--navy)}
+.att-card.good{background:#f0fdf4;border-color:#bbf7d0}
+.att-card.warn{background:#fffbeb;border-color:#fde68a}
+.att-card.bad{background:#fef2f2;border-color:#fecaca}
+
+.chartbars{display:flex;align-items:end;gap:14px;height:150px;padding:12px 6px}
+.baritem{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.bar{background:linear-gradient(180deg,var(--teal),var(--blue));border-radius:6px 6px 2px 2px;min-height:8px;margin-bottom:7px}
+
+.notice{
+  padding:11px 14px;background:#eaf4fc;border:1px solid #c7e0f7;border-radius:9px;
+  color:#0c4a7a;font-size:13px;margin-bottom:14px;
+}
+
+/* Modal & Toast */
+.modalback{position:fixed;inset:0;background:rgba(7,27,48,.62);display:grid;place-items:center;padding:15px;z-index:50}
+.modal{background:#fff;border-radius:14px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(7,27,48,.35)}
+.modal.wide{width:min(780px,100%)}
+.unit-box{background:#f8fbff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px}
+.unit-box h4{margin:0 0 4px;font-size:13.5px;color:var(--navy)}
+.unit-box p{margin:0;font-size:12.5px;color:#334155;line-height:1.45}
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill.saffron{background:#fff3e0;color:#b45309}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modalhead h2{margin:0;font-size:19px;color:var(--navy)}
+.close{background:#eef3f8;color:var(--ink);border-radius:7px;padding:6px 10px;font-weight:700}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:9px;z-index:60;box-shadow:0 10px 25px rgba(0,0,0,.25);font-size:13px;font-weight:600}
+
+/* Footer */
+.footer{
+  background:var(--navy);color:#d7e5f5;padding:30px 4%;margin-top:34px;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;border-top:4px solid var(--saffron);
+}
+.footer h3,.footer h4{color:#fff;margin-top:0;margin-bottom:10px}
+.footer p,.footer li{font-size:13px;color:#bdd1e8;margin:5px 0}
+.footer ul{list-style:none;padding:0;margin:0}
+.footer a{color:#93c5fd}
+.hidden{display:none!important}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+
+@media(max-width:980px){
+  .hero-grid,.portal-shell{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar{position:static}
+  .side-list{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+  .footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .mobile-toggle{display:inline-flex}
+  .nav-links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:10px}
+  .nav-links.open{display:flex}
+  .dropdown{position:static;box-shadow:none;border:0;background:#0e4880}
+  .dropdown button{color:#e2edf8}
+  .grid,.grid.two,.grid.three,.att-cards,.footer{grid-template-columns:1fr}
+  .side-list{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .utility-bar,.navbar,.ticker,.sidebar,.no-print{display:none!important}
+  .portal-shell{display:block;padding:0}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- SBTET-Style Top Utility Bar -->
+<div class="utility-bar">
+  <div class="utility-left">
+    <span>📍 Kondapur, Ghatkesar, Hyderabad, Telangana – 501301</span>
+    <span>✉ info@samskruti.ac.in</span>
+    <span>☎ +91-9701368992</span>
+  </div>
+  <div class="utility-right">
+    <span>Accessibility:</span>
+    <button class="font-btn" onclick="setFontSize(13.5)">A-</button>
+    <button class="font-btn" onclick="setFontSize(15)">A</button>
+    <button class="font-btn" onclick="setFontSize(16.5)">A+</button>
+    <a href="https://www.sbtet.telangana.gov.in/index.html#!/index" target="_blank" rel="noopener" style="color:#ffd28d;font-weight:700">SBTET Official ↗</a>
+  </div>
+</div>
+
+<!-- Institutional Masthead -->
+<header class="masthead">
+  <div class="brand">
+    <div class="emblem" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <div>
+      <h1>SAMSKRUTHI COLLEGE OF ENGINEERING &amp; TECHNOLOGY</h1>
+      <div class="sub">Diploma / Polytechnic · Department of Computer Science &amp; Engineering (CSE)</div>
+    </div>
+  </div>
+  <div class="leaders">
+    <div class="leader-chip">
+      <strong>Dr. Vamshi Krishna</strong>
+      <small>Head of Department (HOD · CSE)</small>
+    </div>
+    <div class="leader-chip">
+      <strong>Mounika &amp; Kavya</strong>
+      <small>Sec B (061–120) · Sec C (121–179)</small>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+  <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰ Menu</button>
+  <div class="nav-links" id="navLinks">
+    <div class="nav-item"><button class="nav-btn" id="nav_home" onclick="navigate('home')">Home</button></div>
+    <div class="nav-item">
+      <button class="nav-btn" id="nav_services" onclick="toggleDropdown(this, event)">Student Services ▾</button>
+      <div class="dropdown">
+        <button onclick="openModule('Dashboard')">▦ Dashboard</button>
+        <button onclick="openModule('Attendance')">◷ Attendance</button>
+        <button onclick="openModule('Slip Test Marks')">✎ Slip Test Marks</button>
+        <button onclick="openModule('Records & Observation')">▤ Records &amp; Observation</button>
+        <button onclick="openModule('Mid Results')">▥ Mid Results</button>
+        <button onclick="openModule('Semester Results')">🎓 Semester Results</button>
+        <button onclick="openModule('Behaviour')">◎ Behaviour</button>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-btn" id="nav_academics" onclick="toggleDropdown(this, event)">Department ▾</button>
+      <div class="dropdown">
+        <button onclick="openModule('Students')">👥 Students (Sec B &amp; C)</button>
+        <button onclick="openModule('Faculty')">👩‍🏫 Faculty (10 Members)</button>
+        <button onclick="openModule('Reports')">📄 Reports</button>
+      </div>
+    </div>
+    <div class="nav-item"><button class="nav-btn" id="nav_internships" onclick="openPublicModule('Internships')">Internships</button></div>
+    <div class="nav-item"><button class="nav-btn" id="nav_hackathons" onclick="openPublicModule('Hackathons')">Hackathons</button></div>
+    <div class="nav-item"><button class="nav-btn" id="nav_learning" onclick="openPublicModule('Course Learning')">Course Learning</button></div>
+    <div class="nav-item"><button class="nav-btn" id="nav_notifications" onclick="openPublicModule('Notifications')">Notifications</button></div>
+  </div>
+  <div class="nav-actions" id="navAuthActions">
+    <button class="btn small teal" onclick="showStudentLogin()">Student PIN</button>
+    <button class="btn small" onclick="showHodLogin()">HOD Login</button>
+  </div>
+</nav>
+
+<!-- SBTET-style What's New Ticker -->
+<div class="ticker">
+  <span class="ticker-badge">What's New</span>
+  <div class="ticker-track">
+    SBTET Diploma Supplementary Exams Dec-2026 Time Table Published · C-24 IV Sem CSE Syllabus (All 10 Subjects with Codes) Updated · Students: Enter PIN only (no password) for Attendance &amp; Results!
+  </div>
+</div>
+
+<!-- PUBLIC HOME PAGE -->
+<main id="publicHome" class="container">
+  <div class="hero-grid">
+    <section class="hero-banner">
+      <div>
+        <div class="eyebrow">SBTET Telangana Pattern · Diploma CSE Portal</div>
+        <h2>Computer Science &amp; Engineering Student &amp; Faculty Services</h2>
+        <p>Access student attendance, slip test marks, practical records, mid &amp; semester results, and section management. Explore Internships, Hackathons, and Course Learning directly below without logging in.</p>
+      </div>
+      <div class="hero-btns">
+        <button class="btn saffron" onclick="showStudentLogin()">🎓 Student Access (PIN Only)</button>
+        <button class="btn secondary" onclick="showHodLogin()">🔐 HOD Login (Dr. Vamshi Krishna)</button>
+      </div>
+    </section>
+
+    <aside class="notif-panel">
+      <div>
+        <div class="panel-head">
+          <h3>📢 Notifications</h3>
+          <button class="btn small secondary" onclick="openPublicModule('Notifications')">View All →</button>
+        </div>
+        <div class="notif-list" id="homeNotifList"></div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted)">
+        HOD: <b>Dr. Vamshi Krishna</b> · B Sec: <b>Mounika</b> · C Sec: <b>Kavya</b>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Student Services Statistics -->
+  <section class="section">
+    <div class="sec-head">
+      <div>
+        <h2>Student &amp; Department Statistics</h2>
+        <p>Live overview of Samskruthi Diploma CSE cohorts, faculty, and portal modules</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card stat-card">
+        <div><div class="muted">Total Students</div><div class="num">119</div><small class="muted">25259-CS-061 to 179</small></div>
+        <div class="iconbox">🎓</div>
+      </div>
+      <div class="card stat-card">
+        <div><div class="muted">Section B Coordinator</div><div class="num" style="font-size:20px">Mounika</div><small class="muted">PIN 061 to 120 (60)</small></div>
+        <div class="iconbox">📘</div>
+      </div>
+      <div class="card stat-card">
+        <div><div class="muted">Section C Coordinator</div><div class="num" style="font-size:20px">Kavya</div><small class="muted">PIN 121 to 179 (59)</small></div>
+        <div class="iconbox">📗</div>
+      </div>
+      <div class="card stat-card">
+        <div><div class="muted">Department Faculty</div><div class="num">10</div><small class="muted">HOD: Dr. Vamshi Krishna</small></div>
+        <div class="iconbox">👩‍🏫</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLIC: INTERNSHIPS (Displayed on Home Page without Login) -->
+  <section class="section" id="homeInternships">
+    <div class="sec-head">
+      <div>
+        <h2>Internships (Open Access)</h2>
+        <p>Industrial training and practical internship opportunities — no login required</p>
+      </div>
+      <button class="btn small secondary" onclick="openPublicModule('Internships')">Open Internships Page →</button>
+    </div>
+    <div class="grid" id="homeInternshipCards"></div>
+  </section>
+
+  <!-- PUBLIC: HACKATHONS (Displayed on Home Page without Login) -->
+  <section class="section" id="homeHackathons">
+    <div class="sec-head">
+      <div>
+        <h2>Hackathons &amp; Innovation (Open Access)</h2>
+        <p>Upcoming coding sprints, project expos, and polytechnic hackathons — no login required</p>
+      </div>
+      <button class="btn small secondary" onclick="openPublicModule('Hackathons')">Open Hackathons Page →</button>
+    </div>
+    <div class="grid" id="homeHackathonCards"></div>
+  </section>
+
+  <!-- PUBLIC: COURSE LEARNING (Displayed on Home Page without Login) -->
+  <section class="section" id="homeCourseLearning">
+    <div class="sec-head">
+      <div>
+        <h2>Course Learning (Open Access)</h2>
+        <p>Diploma CSE (C-24) subject notes, lab manuals, and study resources — no login required</p>
+      </div>
+      <button class="btn small secondary" onclick="openPublicModule('Course Learning')">Open Course Learning Page →</button>
+    </div>
+    <div class="grid three" id="homeCourseCards"></div>
+  </section>
+
+  <!-- Quick Links & External Links (SBTET Style) -->
+  <section class="section">
+    <div class="grid two">
+      <div class="card">
+        <div class="panel-head"><h3>🔗 Quick Service Pages</h3><span class="pill blue">14 Pages</span></div>
+        <div class="grid two" style="gap:8px">
+          <button class="btn secondary small" onclick="openModule('Dashboard')">▦ Dashboard</button>
+          <button class="btn secondary small" onclick="openModule('Students')">👥 Students</button>
+          <button class="btn secondary small" onclick="openPublicModule('Faculty')">👩‍🏫 Faculty</button>
+          <button class="btn secondary small" onclick="openModule('Attendance')">◷ Attendance</button>
+          <button class="btn secondary small" onclick="openModule('Slip Test Marks')">✎ Slip Test Marks</button>
+          <button class="btn secondary small" onclick="openModule('Records & Observation')">▤ Records &amp; Obs.</button>
+          <button class="btn secondary small" onclick="openModule('Mid Results')">▥ Mid Results</button>
+          <button class="btn secondary small" onclick="openModule('Semester Results')">🎓 Semester Results</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="panel-head"><h3>🌐 SBTET &amp; External Links</h3><span class="pill teal">Official</span></div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+          <li>▸ <a href="https://www.sbtet.telangana.gov.in/index.html#!/index" target="_blank" rel="noopener">SBTET Telangana Official Portal</a></li>
+          <li>▸ <a href="https://www.sbtet.telangana.gov.in/index.html#!/index/ViewAttendance" target="_blank" rel="noopener">SBTET Telangana Student Attendance</a></li>
+          <li>▸ <a href="https://www.sbtet.telangana.gov.in/index.html#!/index/DiplomaResults" target="_blank" rel="noopener">SBTET Telangana Diploma Results</a></li>
+          <li>▸ <a href="https://polycet.sbtet.telangana.gov.in/" target="_blank" rel="noopener">TG POLYCET Admissions Portal</a></li>
+          <li>▸ <a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE India</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DEDICATED MULTI-PAGE PORTAL SHELL (14 Separate Webpages in One Single HTML File) -->
+<section id="portalShell" class="portal-shell hidden">
+  <aside class="sidebar">
+    <div class="role-banner">
+      <strong id="sidebarUser">Guest View</strong>
+      <small id="sidebarRole">Public Access</small>
+    </div>
+    <div class="side-list" id="sideNavList"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+    <button class="sidebtn" onclick="navigate('home')">🏠 Back to Home Page</button>
+    <button class="sidebtn" id="signOutBtn" onclick="logout()">↩ Sign Out / Switch Role</button>
+  </aside>
+  <div class="content" id="pageContent"></div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div>
+    <h3>Samskruthi College of Engineering &amp; Technology</h3>
+    <p>Diploma / Polytechnic · Department of Computer Science &amp; Engineering</p>
+    <p>HOD: <b>Dr. Vamshi Krishna</b> · B Section Coordinator: <b>Mounika</b> · C Section Coordinator: <b>Kavya</b></p>
+    <p style="font-size:11.5px;color:#93b4d8">Theme &amp; service structure inspired by SBTET Telangana. Demonstration academic portal.</p>
+  </div>
+  <div>
+    <h4>Contact Us</h4>
+    <p>Kondapur, Ghatkesar, Medchal District<br>Hyderabad – 501301, Telangana, India</p>
+    <p>Email: info@samskruti.ac.in<br>Phone: +91-9701368992</p>
+  </div>
+  <div>
+    <h4>Our Courses</h4>
+    <ul>
+      <li>▸ Diploma in Computer Science (CSE)</li>
+      <li>▸ Java &amp; Data Structures</li>
+      <li>▸ Computer Networks &amp; COA</li>
+      <li>▸ <a href="https://www.sbtet.telangana.gov.in/index.html#!/index" target="_blank" rel="noopener">SBTET Telangana Portal ↗</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+// Exact 119 students (Section B: 25259-CS-061 to 120, Section C: 25259-CS-121 to 179)
+const students = [
+  {serial:1,pin:"25259-CS-061",name:"KAPPALA AKASH",sem:"Not entered",section:"B",daysPresent:80,totalDays:100,slip:96,slip2:97,slip3:95,java:52,cn:61,dsc:76,coa:53,records:"5/10",behaviour:"Excellent"},
+  {serial:2,pin:"25259-CS-062",name:"GURAJALA MONISH",sem:"Not entered",section:"B",daysPresent:74,totalDays:100,slip:45,slip2:44,slip3:52,java:89,cn:94,dsc:68,coa:84,records:"10/10",behaviour:"Good"},
+  {serial:3,pin:"25259-CS-063",name:"YELLOJU RAJESHWAR",sem:"Not entered",section:"B",daysPresent:90,totalDays:100,slip:66,slip2:75,slip3:67,java:71,cn:87,dsc:90,coa:53,records:"5/10",behaviour:"Satisfactory"},
+  {serial:4,pin:"25259-CS-064",name:"SYED MUKABBIR HUSSAIN",sem:"Not entered",section:"B",daysPresent:76,totalDays:100,slip:82,slip2:79,slip3:95,java:85,cn:75,dsc:85,coa:92,records:"9/10",behaviour:"Good"},
+  {serial:5,pin:"25259-CS-065",name:"KONAPURAM SAITEJA",sem:"Not entered",section:"B",daysPresent:60,totalDays:100,slip:98,slip2:99,slip3:100,java:80,cn:97,dsc:67,coa:78,records:"10/10",behaviour:"Needs improvement"},
+  {serial:6,pin:"25259-CS-066",name:"GADEPALLI SHIVA CHAITANYA",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:95,slip2:100,slip3:100,java:53,cn:48,dsc:89,coa:53,records:"10/10",behaviour:"Good"},
+  {serial:7,pin:"25259-CS-067",name:"NANDIMALLA BRUHATHI",sem:"Not entered",section:"B",daysPresent:67,totalDays:100,slip:61,slip2:62,slip3:51,java:86,cn:65,dsc:79,coa:85,records:"9/10",behaviour:"Excellent"},
+  {serial:8,pin:"25259-CS-068",name:"ILLINDA KATA NARASIMHA SRI",sem:"Not entered",section:"B",daysPresent:69,totalDays:100,slip:83,slip2:84,slip3:81,java:94,cn:43,dsc:63,coa:85,records:"6/10",behaviour:"Satisfactory"},
+  {serial:9,pin:"25259-CS-069",name:"DUDUKA MANASA SREE",sem:"Not entered",section:"B",daysPresent:87,totalDays:100,slip:59,slip2:58,slip3:49,java:64,cn:89,dsc:85,coa:66,records:"10/10",behaviour:"Satisfactory"},
+  {serial:10,pin:"25259-CS-070",name:"KAREDULA MA HIMA PRATHISTITH",sem:"Not entered",section:"B",daysPresent:93,totalDays:100,slip:89,slip2:94,slip3:97,java:49,cn:63,dsc:66,coa:65,records:"7/10",behaviour:"Excellent"},
+  {serial:11,pin:"25259-CS-071",name:"TOLICHUKKA SOWMYA",sem:"Not entered",section:"B",daysPresent:81,totalDays:100,slip:77,slip2:75,slip3:70,java:68,cn:44,dsc:45,coa:51,records:"9/10",behaviour:"Excellent"},
+  {serial:12,pin:"25259-CS-072",name:"KANNAMAINA ALEKHYA",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:68,slip2:61,slip3:80,java:63,cn:88,dsc:51,coa:61,records:"8/10",behaviour:"Excellent"},
+  {serial:13,pin:"25259-CS-073",name:"NEELA KEERTHANA",sem:"Not entered",section:"B",daysPresent:80,totalDays:100,slip:50,slip2:58,slip3:51,java:86,cn:43,dsc:82,coa:72,records:"10/10",behaviour:"Good"},
+  {serial:14,pin:"25259-CS-074",name:"MEDABOINA PRAVALIKA",sem:"Not entered",section:"B",daysPresent:68,totalDays:100,slip:51,slip2:53,slip3:65,java:96,cn:68,dsc:78,coa:52,records:"5/10",behaviour:"Excellent"},
+  {serial:15,pin:"25259-CS-075",name:"TANNERU NAGARAJASRI",sem:"Not entered",section:"B",daysPresent:60,totalDays:100,slip:90,slip2:100,slip3:94,java:41,cn:36,dsc:83,coa:45,records:"7/10",behaviour:"Needs improvement"},
+  {serial:16,pin:"25259-CS-076",name:"VADLA TARUN",sem:"Not entered",section:"B",daysPresent:79,totalDays:100,slip:56,slip2:49,slip3:69,java:45,cn:66,dsc:71,coa:47,records:"9/10",behaviour:"Excellent"},
+  {serial:17,pin:"25259-CS-077",name:"BORIGAM ARSHITHA",sem:"Not entered",section:"B",daysPresent:58,totalDays:100,slip:66,slip2:63,slip3:74,java:70,cn:65,dsc:44,coa:43,records:"9/10",behaviour:"Good"},
+  {serial:18,pin:"25259-CS-078",name:"DIDDI SAI THRIPURA SRI",sem:"Not entered",section:"B",daysPresent:78,totalDays:100,slip:52,slip2:60,slip3:54,java:71,cn:62,dsc:50,coa:37,records:"5/10",behaviour:"Good"},
+  {serial:19,pin:"25259-CS-079",name:"JERRA SAI MADHAN",sem:"Not entered",section:"B",daysPresent:88,totalDays:100,slip:64,slip2:60,slip3:55,java:69,cn:43,dsc:61,coa:36,records:"8/10",behaviour:"Needs improvement"},
+  {serial:20,pin:"25259-CS-080",name:"PULIMAMIDI VENNELA",sem:"Not entered",section:"B",daysPresent:97,totalDays:100,slip:65,slip2:76,slip3:62,java:41,cn:57,dsc:98,coa:90,records:"7/10",behaviour:"Satisfactory"},
+  {serial:21,pin:"25259-CS-081",name:"OGGU NIHARIKA",sem:"Not entered",section:"B",daysPresent:75,totalDays:100,slip:78,slip2:84,slip3:68,java:80,cn:92,dsc:60,coa:39,records:"8/10",behaviour:"Needs improvement"},
+  {serial:22,pin:"25259-CS-082",name:"DUMPALA MONIKA",sem:"Not entered",section:"B",daysPresent:59,totalDays:100,slip:85,slip2:79,slip3:79,java:92,cn:53,dsc:78,coa:39,records:"5/10",behaviour:"Good"},
+  {serial:23,pin:"25259-CS-083",name:"YENIGALLA NAVYA SREE",sem:"Not entered",section:"B",daysPresent:71,totalDays:100,slip:79,slip2:88,slip3:82,java:42,cn:78,dsc:100,coa:84,records:"7/10",behaviour:"Needs improvement"},
+  {serial:24,pin:"25259-CS-084",name:"AYINALA ANUSHA",sem:"Not entered",section:"B",daysPresent:91,totalDays:100,slip:86,slip2:92,slip3:76,java:98,cn:81,dsc:55,coa:44,records:"8/10",behaviour:"Good"},
+  {serial:25,pin:"25259-CS-085",name:"MOHAMMED QAMARUDDIN",sem:"Not entered",section:"B",daysPresent:98,totalDays:100,slip:58,slip2:55,slip3:53,java:95,cn:50,dsc:50,coa:40,records:"5/10",behaviour:"Good"},
+  {serial:26,pin:"25259-CS-086",name:"PARNANDI DINESH",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:84,slip2:72,slip3:97,java:76,cn:65,dsc:57,coa:40,records:"6/10",behaviour:"Good"},
+  {serial:27,pin:"25259-CS-087",name:"PRITHVI S YANDE",sem:"Not entered",section:"B",daysPresent:96,totalDays:100,slip:71,slip2:63,slip3:83,java:44,cn:96,dsc:55,coa:44,records:"7/10",behaviour:"Good"},
+  {serial:28,pin:"25259-CS-088",name:"ANNARAM GOWTHAM",sem:"Not entered",section:"B",daysPresent:74,totalDays:100,slip:69,slip2:64,slip3:77,java:62,cn:77,dsc:68,coa:38,records:"6/10",behaviour:"Needs improvement"},
+  {serial:29,pin:"25259-CS-089",name:"VANKA DHARMENDER",sem:"Not entered",section:"B",daysPresent:58,totalDays:100,slip:92,slip2:100,slip3:86,java:46,cn:40,dsc:49,coa:73,records:"6/10",behaviour:"Satisfactory"},
+  {serial:30,pin:"25259-CS-090",name:"POCHARAM RAGHAVENDAR",sem:"Not entered",section:"B",daysPresent:91,totalDays:100,slip:77,slip2:79,slip3:75,java:92,cn:65,dsc:65,coa:90,records:"7/10",behaviour:"Good"},
+  {serial:31,pin:"25259-CS-091",name:"LAKKAVATHULA SAI HARSHITH",sem:"Not entered",section:"B",daysPresent:92,totalDays:100,slip:55,slip2:56,slip3:47,java:70,cn:41,dsc:69,coa:62,records:"6/10",behaviour:"Excellent"},
+  {serial:32,pin:"25259-CS-092",name:"BOLLA DINESH",sem:"Not entered",section:"B",daysPresent:71,totalDays:100,slip:87,slip2:96,slip3:85,java:97,cn:35,dsc:61,coa:42,records:"5/10",behaviour:"Needs improvement"},
+  {serial:33,pin:"25259-CS-093",name:"PITTALA YOGESHWAR",sem:"Not entered",section:"B",daysPresent:69,totalDays:100,slip:86,slip2:85,slip3:76,java:71,cn:73,dsc:48,coa:38,records:"8/10",behaviour:"Good"},
+  {serial:34,pin:"25259-CS-094",name:"MANGA KAPIL",sem:"Not entered",section:"B",daysPresent:71,totalDays:100,slip:79,slip2:80,slip3:85,java:81,cn:83,dsc:44,coa:56,records:"8/10",behaviour:"Satisfactory"},
+  {serial:35,pin:"25259-CS-095",name:"PILLI SATHVIK KUMAR",sem:"Not entered",section:"B",daysPresent:96,totalDays:100,slip:95,slip2:88,slip3:90,java:55,cn:71,dsc:94,coa:53,records:"5/10",behaviour:"Satisfactory"},
+  {serial:36,pin:"25259-CS-096",name:"DEVARAPALLI SAI GOWTHAM REDDY",sem:"Not entered",section:"B",daysPresent:59,totalDays:100,slip:50,slip2:59,slip3:42,java:62,cn:75,dsc:94,coa:71,records:"9/10",behaviour:"Satisfactory"},
+  {serial:37,pin:"25259-CS-097",name:"KADA JAIDEEP",sem:"Not entered",section:"B",daysPresent:94,totalDays:100,slip:44,slip2:46,slip3:42,java:89,cn:66,dsc:40,coa:68,records:"8/10",behaviour:"Good"},
+  {serial:38,pin:"25259-CS-098",name:"SHAIK IRSHAD",sem:"Not entered",section:"B",daysPresent:71,totalDays:100,slip:62,slip2:72,slip3:57,java:49,cn:55,dsc:89,coa:98,records:"5/10",behaviour:"Good"},
+  {serial:39,pin:"25259-CS-099",name:"DASARI PRANAY",sem:"Not entered",section:"B",daysPresent:86,totalDays:100,slip:42,slip2:51,slip3:48,java:83,cn:95,dsc:43,coa:65,records:"5/10",behaviour:"Satisfactory"},
+  {serial:40,pin:"25259-CS-100",name:"KONDADAASU KIRAN KUMAR",sem:"Not entered",section:"B",daysPresent:90,totalDays:100,slip:80,slip2:70,slip3:82,java:44,cn:92,dsc:87,coa:92,records:"10/10",behaviour:"Satisfactory"},
+  {serial:41,pin:"25259-CS-101",name:"NALLA OMKAR",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:65,slip2:70,slip3:63,java:93,cn:94,dsc:71,coa:50,records:"9/10",behaviour:"Good"},
+  {serial:42,pin:"25259-CS-102",name:"VEMULA VISHAL",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:63,slip2:75,slip3:61,java:42,cn:55,dsc:87,coa:80,records:"8/10",behaviour:"Needs improvement"},
+  {serial:43,pin:"25259-CS-103",name:"ANDOL MANOJ KUMAR",sem:"Not entered",section:"B",daysPresent:84,totalDays:100,slip:90,slip2:90,slip3:97,java:91,cn:74,dsc:60,coa:47,records:"8/10",behaviour:"Good"},
+  {serial:44,pin:"25259-CS-104",name:"MD ASHFAAQ ALI",sem:"Not entered",section:"B",daysPresent:97,totalDays:100,slip:55,slip2:62,slip3:57,java:57,cn:39,dsc:84,coa:47,records:"10/10",behaviour:"Needs improvement"},
+  {serial:45,pin:"25259-CS-105",name:"KURMA SUMANTH",sem:"Not entered",section:"B",daysPresent:58,totalDays:100,slip:96,slip2:91,slip3:100,java:41,cn:95,dsc:46,coa:53,records:"5/10",behaviour:"Needs improvement"},
+  {serial:46,pin:"25259-CS-106",name:"GOVADA SATHWIK",sem:"Not entered",section:"B",daysPresent:90,totalDays:100,slip:89,slip2:78,slip3:90,java:40,cn:95,dsc:92,coa:57,records:"8/10",behaviour:"Satisfactory"},
+  {serial:47,pin:"25259-CS-107",name:"GANGADA RAM TEJA",sem:"Not entered",section:"B",daysPresent:70,totalDays:100,slip:81,slip2:74,slip3:81,java:97,cn:48,dsc:88,coa:65,records:"10/10",behaviour:"Needs improvement"},
+  {serial:48,pin:"25259-CS-108",name:"CHIKULA CHANDU",sem:"Not entered",section:"B",daysPresent:78,totalDays:100,slip:71,slip2:71,slip3:85,java:89,cn:50,dsc:98,coa:49,records:"7/10",behaviour:"Excellent"},
+  {serial:49,pin:"25259-CS-109",name:"PADAKANTI JASWANTH",sem:"Not entered",section:"B",daysPresent:63,totalDays:100,slip:42,slip2:47,slip3:49,java:63,cn:64,dsc:78,coa:65,records:"5/10",behaviour:"Good"},
+  {serial:50,pin:"25259-CS-110",name:"KONA SAI CHARAN",sem:"Not entered",section:"B",daysPresent:58,totalDays:100,slip:93,slip2:90,slip3:100,java:64,cn:63,dsc:60,coa:61,records:"10/10",behaviour:"Needs improvement"},
+  {serial:51,pin:"25259-CS-111",name:"BATHINI AKSHAY KUMAR",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:46,slip2:50,slip3:48,java:99,cn:51,dsc:51,coa:84,records:"7/10",behaviour:"Satisfactory"},
+  {serial:52,pin:"25259-CS-112",name:"INDRAVATH SANDEEP",sem:"Not entered",section:"B",daysPresent:60,totalDays:100,slip:85,slip2:82,slip3:91,java:98,cn:64,dsc:53,coa:60,records:"5/10",behaviour:"Good"},
+  {serial:53,pin:"25259-CS-113",name:"POTLA UJJWAL",sem:"Not entered",section:"B",daysPresent:91,totalDays:100,slip:60,slip2:69,slip3:52,java:54,cn:67,dsc:49,coa:93,records:"6/10",behaviour:"Good"},
+  {serial:54,pin:"25259-CS-114",name:"BANOTH NITHIN",sem:"Not entered",section:"B",daysPresent:84,totalDays:100,slip:85,slip2:97,slip3:88,java:53,cn:80,dsc:93,coa:76,records:"6/10",behaviour:"Good"},
+  {serial:55,pin:"25259-CS-115",name:"KOYALA RAJARATNAM",sem:"Not entered",section:"B",daysPresent:63,totalDays:100,slip:77,slip2:65,slip3:83,java:61,cn:75,dsc:54,coa:83,records:"5/10",behaviour:"Good"},
+  {serial:56,pin:"25259-CS-116",name:"GANGAPURAM SAI CHARAN",sem:"Not entered",section:"B",daysPresent:61,totalDays:100,slip:68,slip2:68,slip3:58,java:49,cn:70,dsc:42,coa:93,records:"6/10",behaviour:"Excellent"},
+  {serial:57,pin:"25259-CS-117",name:"K MAHESH MANIKAR TE",sem:"Not entered",section:"B",daysPresent:79,totalDays:100,slip:51,slip2:46,slip3:42,java:73,cn:47,dsc:71,coa:48,records:"7/10",behaviour:"Excellent"},
+  {serial:58,pin:"25259-CS-118",name:"BELLAMKONDA TARUN",sem:"Not entered",section:"B",daysPresent:88,totalDays:100,slip:50,slip2:61,slip3:64,java:69,cn:94,dsc:52,coa:93,records:"7/10",behaviour:"Satisfactory"},
+  {serial:59,pin:"25259-CS-119",name:"MOHAMMED UMAR",sem:"Not entered",section:"B",daysPresent:85,totalDays:100,slip:69,slip2:68,slip3:61,java:96,cn:72,dsc:84,coa:99,records:"7/10",behaviour:"Excellent"},
+  {serial:60,pin:"25259-CS-120",name:"MOHAMMED EHTESHAMUDDIN",sem:"Not entered",section:"B",daysPresent:62,totalDays:100,slip:73,slip2:73,slip3:82,java:41,cn:39,dsc:43,coa:90,records:"10/10",behaviour:"Satisfactory"},
+  {serial:61,pin:"25259-CS-121",name:"GAVVALA UDAY KIRAN",sem:"Not entered",section:"C",daysPresent:69,totalDays:100,slip:92,slip2:88,slip3:89,java:49,cn:36,dsc:41,coa:87,records:"7/10",behaviour:"Excellent"},
+  {serial:62,pin:"25259-CS-122",name:"SATTA THARUN SAI",sem:"Not entered",section:"C",daysPresent:62,totalDays:100,slip:83,slip2:90,slip3:87,java:46,cn:92,dsc:95,coa:67,records:"10/10",behaviour:"Good"},
+  {serial:63,pin:"25259-CS-123",name:"THAKUR SANDEEP SINGH",sem:"Not entered",section:"C",daysPresent:99,totalDays:100,slip:50,slip2:50,slip3:49,java:59,cn:61,dsc:46,coa:78,records:"10/10",behaviour:"Excellent"},
+  {serial:64,pin:"25259-CS-124",name:"PAGIDIMARRI PRANEETH",sem:"Not entered",section:"C",daysPresent:83,totalDays:100,slip:79,slip2:91,slip3:79,java:90,cn:38,dsc:96,coa:80,records:"8/10",behaviour:"Needs improvement"},
+  {serial:65,pin:"25259-CS-125",name:"MOGILI ASHWANTH PREETHA",sem:"Not entered",section:"C",daysPresent:80,totalDays:100,slip:81,slip2:87,slip3:89,java:48,cn:97,dsc:95,coa:88,records:"6/10",behaviour:"Excellent"},
+  {serial:66,pin:"25259-CS-126",name:"GADDALA PRAVEEN",sem:"Not entered",section:"C",daysPresent:75,totalDays:100,slip:94,slip2:100,slip3:100,java:63,cn:62,dsc:83,coa:40,records:"6/10",behaviour:"Needs improvement"},
+  {serial:67,pin:"25259-CS-127",name:"BHUKYA RAKESH",sem:"Not entered",section:"C",daysPresent:79,totalDays:100,slip:69,slip2:58,slip3:68,java:94,cn:67,dsc:62,coa:41,records:"10/10",behaviour:"Excellent"},
+  {serial:68,pin:"25259-CS-128",name:"SHIVAM KUMAR",sem:"Not entered",section:"C",daysPresent:74,totalDays:100,slip:57,slip2:69,slip3:50,java:91,cn:54,dsc:98,coa:63,records:"7/10",behaviour:"Good"},
+  {serial:69,pin:"25259-CS-129",name:"DANDU LUCKY RAJ",sem:"Not entered",section:"C",daysPresent:99,totalDays:100,slip:77,slip2:80,slip3:81,java:91,cn:73,dsc:49,coa:57,records:"6/10",behaviour:"Needs improvement"},
+  {serial:70,pin:"25259-CS-130",name:"SHAIK HASAN",sem:"Not entered",section:"C",daysPresent:95,totalDays:100,slip:98,slip2:100,slip3:100,java:57,cn:55,dsc:76,coa:75,records:"10/10",behaviour:"Good"},
+  {serial:71,pin:"25259-CS-131",name:"ELLUR RAJESH JAIDEEP",sem:"Not entered",section:"C",daysPresent:86,totalDays:100,slip:43,slip2:55,slip3:37,java:98,cn:91,dsc:63,coa:51,records:"9/10",behaviour:"Satisfactory"},
+  {serial:72,pin:"25259-CS-132",name:"METTU SRI CHARAN",sem:"Not entered",section:"C",daysPresent:61,totalDays:100,slip:63,slip2:57,slip3:61,java:72,cn:94,dsc:56,coa:58,records:"9/10",behaviour:"Needs improvement"},
+  {serial:73,pin:"25259-CS-133",name:"BODA NITHIN",sem:"Not entered",section:"C",daysPresent:81,totalDays:100,slip:52,slip2:40,slip3:62,java:69,cn:74,dsc:58,coa:86,records:"8/10",behaviour:"Excellent"},
+  {serial:74,pin:"25259-CS-134",name:"KOPPULA ADITHYA",sem:"Not entered",section:"C",daysPresent:81,totalDays:100,slip:58,slip2:46,slip3:63,java:42,cn:89,dsc:48,coa:73,records:"10/10",behaviour:"Satisfactory"},
+  {serial:75,pin:"25259-CS-135",name:"GURJA VENU",sem:"Not entered",section:"C",daysPresent:80,totalDays:100,slip:50,slip2:40,slip3:48,java:47,cn:82,dsc:63,coa:89,records:"6/10",behaviour:"Good"},
+  {serial:76,pin:"25259-CS-136",name:"GANGARAM DEVESH",sem:"Not entered",section:"C",daysPresent:73,totalDays:100,slip:76,slip2:76,slip3:88,java:62,cn:67,dsc:96,coa:54,records:"8/10",behaviour:"Good"},
+  {serial:77,pin:"25259-CS-137",name:"NAGUNURI SRI HARSHA",sem:"Not entered",section:"C",daysPresent:95,totalDays:100,slip:82,slip2:79,slip3:81,java:40,cn:60,dsc:76,coa:58,records:"5/10",behaviour:"Good"},
+  {serial:78,pin:"25259-CS-138",name:"VEMPA NIHARIKA",sem:"Not entered",section:"C",daysPresent:88,totalDays:100,slip:78,slip2:86,slip3:79,java:92,cn:84,dsc:64,coa:48,records:"9/10",behaviour:"Needs improvement"},
+  {serial:79,pin:"25259-CS-139",name:"GYARA MANASA",sem:"Not entered",section:"C",daysPresent:63,totalDays:100,slip:69,slip2:69,slip3:63,java:75,cn:35,dsc:55,coa:72,records:"8/10",behaviour:"Excellent"},
+  {serial:80,pin:"25259-CS-140",name:"KUKUNURU SATHWIKA",sem:"Not entered",section:"C",daysPresent:94,totalDays:100,slip:68,slip2:60,slip3:82,java:97,cn:98,dsc:72,coa:36,records:"10/10",behaviour:"Excellent"},
+  {serial:81,pin:"25259-CS-141",name:"GATTAGALLA MANISH",sem:"Not entered",section:"C",daysPresent:75,totalDays:100,slip:60,slip2:65,slip3:67,java:38,cn:87,dsc:60,coa:88,records:"6/10",behaviour:"Needs improvement"},
+  {serial:82,pin:"25259-CS-142",name:"BACHA UDAY KIRAN",sem:"Not entered",section:"C",daysPresent:98,totalDays:100,slip:44,slip2:41,slip3:49,java:89,cn:86,dsc:54,coa:85,records:"6/10",behaviour:"Good"},
+  {serial:83,pin:"25259-CS-143",name:"YASARAPU CHAITANYA",sem:"Not entered",section:"C",daysPresent:87,totalDays:100,slip:63,slip2:69,slip3:74,java:52,cn:45,dsc:85,coa:54,records:"10/10",behaviour:"Needs improvement"},
+  {serial:84,pin:"25259-CS-144",name:"RAVULA YASHWANTH",sem:"Not entered",section:"C",daysPresent:84,totalDays:100,slip:95,slip2:100,slip3:92,java:92,cn:80,dsc:44,coa:51,records:"6/10",behaviour:"Satisfactory"},
+  {serial:85,pin:"25259-CS-145",name:"BANKURU PAVANI",sem:"Not entered",section:"C",daysPresent:68,totalDays:100,slip:92,slip2:83,slip3:100,java:78,cn:69,dsc:44,coa:74,records:"10/10",behaviour:"Needs improvement"},
+  {serial:86,pin:"25259-CS-146",name:"JALIGAMA AKSHAY",sem:"Not entered",section:"C",daysPresent:72,totalDays:100,slip:54,slip2:65,slip3:63,java:52,cn:57,dsc:57,coa:88,records:"7/10",behaviour:"Good"},
+  {serial:87,pin:"25259-CS-147",name:"JALIGAMA ASMITHA",sem:"Not entered",section:"C",daysPresent:92,totalDays:100,slip:92,slip2:93,slip3:89,java:73,cn:52,dsc:90,coa:93,records:"10/10",behaviour:"Needs improvement"},
+  {serial:88,pin:"25259-CS-148",name:"GAJAM SATHVIK",sem:"Not entered",section:"C",daysPresent:84,totalDays:100,slip:91,slip2:94,slip3:86,java:59,cn:38,dsc:40,coa:50,records:"8/10",behaviour:"Good"},
+  {serial:89,pin:"25259-CS-149",name:"GUNDARUM VINEETH",sem:"Not entered",section:"C",daysPresent:80,totalDays:100,slip:42,slip2:50,slip3:56,java:85,cn:78,dsc:65,coa:71,records:"9/10",behaviour:"Excellent"},
+  {serial:90,pin:"25259-CS-150",name:"PALLAPU SRAVYA",sem:"Not entered",section:"C",daysPresent:96,totalDays:100,slip:84,slip2:80,slip3:84,java:54,cn:59,dsc:48,coa:49,records:"10/10",behaviour:"Excellent"},
+  {serial:91,pin:"25259-CS-151",name:"THUMMALA ESHWAR REDDY",sem:"Not entered",section:"C",daysPresent:62,totalDays:100,slip:88,slip2:98,slip3:80,java:64,cn:89,dsc:64,coa:49,records:"5/10",behaviour:"Good"},
+  {serial:92,pin:"25259-CS-152",name:"GAJULA VINAY",sem:"Not entered",section:"C",daysPresent:99,totalDays:100,slip:43,slip2:51,slip3:43,java:60,cn:87,dsc:81,coa:59,records:"8/10",behaviour:"Excellent"},
+  {serial:93,pin:"25259-CS-153",name:"MIDIVELLI HARSHA",sem:"Not entered",section:"C",daysPresent:97,totalDays:100,slip:51,slip2:54,slip3:50,java:86,cn:57,dsc:55,coa:56,records:"5/10",behaviour:"Excellent"},
+  {serial:94,pin:"25259-CS-154",name:"KATHULA ISHNUVARDHAN REDD",sem:"Not entered",section:"C",daysPresent:63,totalDays:100,slip:73,slip2:84,slip3:73,java:41,cn:91,dsc:65,coa:49,records:"6/10",behaviour:"Needs improvement"},
+  {serial:95,pin:"25259-CS-155",name:"DODLA SAHITHI",sem:"Not entered",section:"C",daysPresent:62,totalDays:100,slip:61,slip2:55,slip3:73,java:67,cn:65,dsc:59,coa:94,records:"6/10",behaviour:"Needs improvement"},
+  {serial:96,pin:"25259-CS-156",name:"JUPALLY SAI CHANDU",sem:"Not entered",section:"C",daysPresent:99,totalDays:100,slip:50,slip2:42,slip3:43,java:78,cn:77,dsc:54,coa:46,records:"6/10",behaviour:"Needs improvement"},
+  {serial:97,pin:"25259-CS-157",name:"A BHAVIKA",sem:"Not entered",section:"C",daysPresent:91,totalDays:100,slip:80,slip2:86,slip3:94,java:75,cn:98,dsc:82,coa:46,records:"9/10",behaviour:"Needs improvement"},
+  {serial:98,pin:"25259-CS-158",name:"SYED KHAJA PASHA",sem:"Not entered",section:"C",daysPresent:80,totalDays:100,slip:88,slip2:91,slip3:96,java:66,cn:82,dsc:89,coa:38,records:"5/10",behaviour:"Good"},
+  {serial:99,pin:"25259-CS-159",name:"THODETI ESHWAR",sem:"Not entered",section:"C",daysPresent:62,totalDays:100,slip:90,slip2:86,slip3:81,java:54,cn:51,dsc:55,coa:59,records:"8/10",behaviour:"Needs improvement"},
+  {serial:100,pin:"25259-CS-160",name:"ARPIT KUMAR SINGH",sem:"Not entered",section:"C",daysPresent:94,totalDays:100,slip:42,slip2:36,slip3:34,java:59,cn:59,dsc:71,coa:71,records:"10/10",behaviour:"Satisfactory"},
+  {serial:101,pin:"25259-CS-161",name:"GODA MANIKANTA SAI",sem:"Not entered",section:"C",daysPresent:81,totalDays:100,slip:89,slip2:95,slip3:80,java:42,cn:76,dsc:73,coa:56,records:"8/10",behaviour:"Excellent"},
+  {serial:102,pin:"25259-CS-162",name:"GABBETA NIKHIL GOUTHAM",sem:"Not entered",section:"C",daysPresent:90,totalDays:100,slip:55,slip2:57,slip3:47,java:99,cn:49,dsc:96,coa:71,records:"9/10",behaviour:"Needs improvement"},
+  {serial:103,pin:"25259-CS-163",name:"AADHIMULAM SRUTHI",sem:"Not entered",section:"C",daysPresent:98,totalDays:100,slip:81,slip2:82,slip3:92,java:38,cn:59,dsc:94,coa:37,records:"10/10",behaviour:"Satisfactory"},
+  {serial:104,pin:"25259-CS-164",name:"YELLOJU MEGHANA",sem:"Not entered",section:"C",daysPresent:92,totalDays:100,slip:53,slip2:43,slip3:60,java:87,cn:89,dsc:44,coa:42,records:"6/10",behaviour:"Excellent"},
+  {serial:105,pin:"25259-CS-165",name:"GANJI LAVANYA",sem:"Not entered",section:"C",daysPresent:79,totalDays:100,slip:62,slip2:71,slip3:63,java:50,cn:46,dsc:76,coa:74,records:"10/10",behaviour:"Good"},
+  {serial:106,pin:"25259-CS-166",name:"YELLOJU ABHINAV CHARY",sem:"Not entered",section:"C",daysPresent:62,totalDays:100,slip:70,slip2:78,slip3:76,java:50,cn:41,dsc:43,coa:45,records:"9/10",behaviour:"Needs improvement"},
+  {serial:107,pin:"25259-CS-167",name:"PANUGANTI SAHASRA",sem:"Not entered",section:"C",daysPresent:89,totalDays:100,slip:62,slip2:62,slip3:70,java:92,cn:51,dsc:62,coa:75,records:"6/10",behaviour:"Good"},
+  {serial:108,pin:"25259-CS-168",name:"EDLA LIKITHA",sem:"Not entered",section:"C",daysPresent:64,totalDays:100,slip:65,slip2:61,slip3:75,java:86,cn:38,dsc:40,coa:47,records:"9/10",behaviour:"Satisfactory"},
+  {serial:109,pin:"25259-CS-169",name:"ARAKANTI JWALA GRACY",sem:"Not entered",section:"C",daysPresent:65,totalDays:100,slip:69,slip2:72,slip3:63,java:60,cn:71,dsc:85,coa:39,records:"9/10",behaviour:"Satisfactory"},
+  {serial:110,pin:"25259-CS-170",name:"LUNSAVATH MANIESHWAR",sem:"Not entered",section:"C",daysPresent:61,totalDays:100,slip:83,slip2:77,slip3:91,java:50,cn:54,dsc:69,coa:79,records:"5/10",behaviour:"Good"},
+  {serial:111,pin:"25259-CS-171",name:"GUGULOTHU SURYA",sem:"Not entered",section:"C",daysPresent:71,totalDays:100,slip:64,slip2:67,slip3:54,java:43,cn:65,dsc:95,coa:56,records:"9/10",behaviour:"Satisfactory"},
+  {serial:112,pin:"25259-CS-172",name:"BOYINI KAILASH",sem:"Not entered",section:"C",daysPresent:83,totalDays:100,slip:56,slip2:63,slip3:49,java:95,cn:50,dsc:84,coa:51,records:"7/10",behaviour:"Excellent"},
+  {serial:113,pin:"25259-CS-173",name:"CHINTAKUNTA SRI CHARAN TEJA",sem:"Not entered",section:"C",daysPresent:83,totalDays:100,slip:50,slip2:48,slip3:40,java:75,cn:76,dsc:42,coa:74,records:"7/10",behaviour:"Excellent"},
+  {serial:114,pin:"25259-CS-174",name:"DIRSIPAMU AKSHAY KUMAR",sem:"Not entered",section:"C",daysPresent:77,totalDays:100,slip:87,slip2:81,slip3:99,java:66,cn:92,dsc:45,coa:37,records:"9/10",behaviour:"Satisfactory"},
+  {serial:115,pin:"25259-CS-175",name:"JUPALLY SAI KUMAR",sem:"Not entered",section:"C",daysPresent:78,totalDays:100,slip:80,slip2:71,slip3:83,java:68,cn:60,dsc:70,coa:42,records:"8/10",behaviour:"Good"},
+  {serial:116,pin:"25259-CS-176",name:"THIRUMALAI SAMI SHRUTHI",sem:"Not entered",section:"C",daysPresent:66,totalDays:100,slip:77,slip2:65,slip3:87,java:66,cn:59,dsc:71,coa:96,records:"9/10",behaviour:"Good"},
+  {serial:117,pin:"25259-CS-177",name:"GAINIKADI SRAVANTHI",sem:"Not entered",section:"C",daysPresent:78,totalDays:100,slip:85,slip2:83,slip3:96,java:55,cn:60,dsc:74,coa:70,records:"9/10",behaviour:"Excellent"},
+  {serial:118,pin:"25259-CS-178",name:"KOTAGIRI SANTOSH",sem:"Not entered",section:"C",daysPresent:96,totalDays:100,slip:56,slip2:46,slip3:64,java:55,cn:55,dsc:72,coa:50,records:"7/10",behaviour:"Excellent"},
+  {serial:119,pin:"25259-CS-179",name:"RADARAPU RAHUL",sem:"Not entered",section:"C",daysPresent:90,totalDays:100,slip:95,slip2:100,slip3:100,java:94,cn:81,dsc:41,coa:54,records:"10/10",behaviour:"Excellent"}
+];
+
+const facultyList = [
+  { id: "FAC-001", name: "Sai Krishna", role: "Faculty", section: "All", subject: "Java Programming" },
+  { id: "FAC-002", name: "Mounika", role: "B Section Coordinator", section: "B", subject: "Computer Networks" },
+  { id: "FAC-003", name: "Shivani", role: "Faculty", section: "All", subject: "Data Structures" },
+  { id: "FAC-004", name: "Vinmayi", role: "Faculty", section: "All", subject: "Computer Organisation" },
+  { id: "FAC-005", name: "Gayathri", role: "Faculty", section: "All", subject: "Web Technologies" },
+  { id: "FAC-006", name: "Aravind", role: "Faculty", section: "All", subject: "Digital Electronics" },
+  { id: "FAC-007", name: "Mahesh", role: "Faculty", section: "All", subject: "Database Management" },
+  { id: "FAC-008", name: "Nagari", role: "Faculty", section: "All", subject: "Operating Systems" },
+  { id: "FAC-009", name: "Kavya", role: "C Section Coordinator", section: "C", subject: "Software Engineering" },
+  { id: "FAC-010", name: "Sheeshma", role: "Faculty", section: "All", subject: "Python Programming" }
+];
+
+const hodName = "Dr. Vamshi Krishna";
+const hodPassword = "vamshi";
+
+const allPages = [
+  { id: "Dashboard", icon: "▦", slug: "dashboard", public: false },
+  { id: "Students", icon: "👥", slug: "students", public: false },
+  { id: "Faculty", icon: "👩‍🏫", slug: "faculty", public: true },
+  { id: "Attendance", icon: "◷", slug: "attendance", public: false },
+  { id: "Behaviour", icon: "◎", slug: "behaviour", public: false },
+  { id: "Slip Test Marks", icon: "✎", slug: "slip-test-marks", public: false },
+  { id: "Records & Observation", icon: "▤", slug: "records-observation", public: false },
+  { id: "Mid Results", icon: "▥", slug: "mid-results", public: false },
+  { id: "Semester Results", icon: "🎓", slug: "semester-results", public: false },
+  { id: "Internships", icon: "🚀", slug: "internships", public: true },
+  { id: "Hackathons", icon: "🏆", slug: "hackathons", public: true },
+  { id: "Course Learning", icon: "📚", slug: "course-learning", public: true },
+  { id: "Notifications", icon: "📢", slug: "notifications", public: true },
+  { id: "Reports", icon: "📄", slug: "reports", public: false }
+];
+
+const internshipsData = [
+  { id: "INT-1", title: "Full-Stack Web Development Intern", org: "Hyderabad Tech Labs", duration: "6 Weeks", mode: "Hybrid", skills: "HTML, CSS, JS, Node.js", stipend: "Certificate + Stipend" },
+  { id: "INT-2", title: "Python & Data Analytics Trainee", org: "Telangana Digital Academy", duration: "4 Weeks", mode: "Online", skills: "Python, Pandas, SQL", stipend: "Project Certificate" },
+  { id: "INT-3", title: "Networking & Cloud Support Intern", org: "MetroNet IT Services", duration: "6 Weeks", mode: "On-site", skills: "TCP/IP, Routing, Linux", stipend: "Industrial Training" },
+  { id: "INT-4", title: "Cybersecurity Foundations Intern", org: "SecureShield India", duration: "4 Weeks", mode: "Online", skills: "Network Security, OWASP", stipend: "Verified Badge" }
+];
+
+const hackathonsData = [
+  { id: "HACK-1", title: "TS Polytechnic Innovation Challenge", theme: "Smart Campus & Rural Tech", date: "Jan 2027", team: "2–4 Students", status: "Registration Open" },
+  { id: "HACK-2", title: "Samskruthi CSE Code Sprint", theme: "Algorithms & Web Apps", date: "Feb 2027", team: "1–3 Students", status: "Upcoming" },
+  { id: "HACK-3", title: "AI & IoT Diploma Buildathon", theme: "Automation & Sensors", date: "Mar 2027", team: "3–4 Students", status: "Faculty Mentored" },
+  { id: "HACK-4", title: "Annual Student Project Expo", theme: "Final Year & Mini Projects", date: "Apr 2027", team: "2–4 Students", status: "Call for Abstracts" }
+];
+
+const coursesData = [
+  {
+    code: "SC-401",
+    name: "Advanced Engineering Mathematics",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "1st & Higher Order Differential Equations, Fourier Series, Laplace & Inverse Laplace Transforms",
+    unitList: [
+      { unit: "Unit I", title: "Differential Equations of First Order and First Degree", periods: "15P (L:12, T:3)", topics: "Definition, Order & Degree, Formation, Variable Separable, Homogeneous, Exact, Linear DE, Bernoulli's Equation, Engineering applications." },
+      { unit: "Unit II", title: "Higher Order Homogeneous Linear Differential Equations with Constant Coefficients", periods: "10P (L:8, T:2)", topics: "Second and higher order homogeneous equations with constant coefficients, auxiliary equation roots, engineering applications." },
+      { unit: "Unit III", title: "Higher Order Non-Homogeneous Linear Differential Equations with Constant Coefficients", periods: "12P (L:10, T:2)", topics: "Complementary Function (C.F.), Particular Integral (P.I.), General Solution (G.S.), f(D)y = X for X = k, e^(ax), sin(ax), cos(ax), x^n (n=1,2,3)." },
+      { unit: "Unit IV", title: "Fourier Series", periods: "13P (L:10, T:3)", topics: "Periodic functions, Orthogonality, Fourier series over (c, c+2π), Euler's formulae, Dirichlet conditions, intervals (0, 2π) and (-π, π), even & odd functions." },
+      { unit: "Unit V", title: "Laplace Transformations", periods: "12P (L:10, T:2)", topics: "Definition, existence, elementary functions, Linearity, First Shifting Theorem, Derivatives, Integrals, Multiplication by t^n, Division by t." },
+      { unit: "Unit VI", title: "Inverse Laplace Transforms & Applications", periods: "13P (L:10, T:3)", topics: "Elementary inverse transforms, Linearity, First Shifting, Partial fractions, Derivatives, Integrals, Multiplication by s^n, Division by s, Convolution Theorem, solving 2nd-order LDEs with initial conditions." }
+    ],
+    lab: "Tutorial problem-solving sessions (15 Tutorial Periods) across differential equations, Fourier series, and Laplace transforms."
+  },
+  {
+    code: "CS-402",
+    name: "Java Programming",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "Java Fundamentals, Inheritance & Interfaces, Packages & Applets, AWT & Events, Exceptions, Multithreading & JDBC",
+    unitList: [
+      { unit: "Unit 1", title: "Fundamentals of Java", periods: "10P (L:8, T:2)", topics: "History, Features, Java vs C/C++, Program structure, Tokens, Data types, Variables, Arrays, Operators, Selection & Iteration statements, break/continue, Classes & Objects, Constructors, Method overloading, this pointer, static & final, String class & methods, Command-line arguments." },
+      { unit: "Unit 2", title: "Inheritance and Interfaces", periods: "10P (L:8, T:2)", topics: "Types of inheritance, super keyword, Method overriding, final to avoid overriding; Class vs Interface, Extending & implementing interfaces, Scope of variables in interfaces, Multiple inheritance via interfaces." },
+      { unit: "Unit 3", title: "Packages and Applets", periods: "10P (L:8, T:2)", topics: "Java API packages, System packages, Creating/accessing packages, Adding class to package, Importing packages; Applet life cycle, Creation of Applets." },
+      { unit: "Unit 4", title: "AWT and Event Handling", periods: "15P (L:13, T:2)", topics: "AWT classes & controls (Label, Button, Checkbox, Choice, List, Scrollbar, TextField, TextArea), Delegation Event Model, Event Classes & Listener interfaces, Mouse & Keyboard events." },
+      { unit: "Unit 5", title: "Exception Handling", periods: "15P (L:13, T:2)", topics: "Types of errors, Exceptions & types, try-catch-finally, Multi-catch, Nested try, throw & throws, User-defined exceptions." },
+      { unit: "Unit 6", title: "Multithreaded Programming and JDBC", periods: "15P (L:13, T:2)", topics: "Thread & life cycle, Creating threads (Thread class & Runnable), Priorities, Synchronization, isAlive(), join(), suspend(), resume(), Inter-thread communication, Deadlocks; JDBC Architecture, Database connection, Statements, ResultSet, DDL & DML programs." }
+    ],
+    lab: "Paired with CS-407 Java Programming Lab (45 Periods)."
+  },
+  {
+    code: "CS-403",
+    name: "Python Programming",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "Python Basics, Conditionals & Loops, Functions/Strings/Data Structures, Classes & Packages, Exceptions & Threads, File/GUI/DB/Regex",
+    unitList: [
+      { unit: "Unit 1", title: "Introduction & Basics of Python", periods: "12P (L:10, T:2)", topics: "Python versions, Python IDE, Variables & initialization, Comments, Indentation, Expressions, Assignment, Arithmetic operators, Operator precedence, Boolean expressions, Interactive Python." },
+      { unit: "Unit 2", title: "Conditionals and Loops", periods: "13P (L:10, T:3)", topics: "if-else, Nested-if, elif, Expression evaluation & Float representation; while loop, for loop, Nested loops, break and continue." },
+      { unit: "Unit 3", title: "Functions, Strings and Data Structures", periods: "15P (L:13, T:2)", topics: "Function parts, Defining & calling, Passing arguments, Mutable & Immutable types, Types of arguments, Recursion, Scope of variables; String length, Concatenation, Repeat, Indexing & Slicing; Tuples, Lists, Sets, Dictionaries." },
+      { unit: "Unit 4", title: "Classes and Packages", periods: "10P (L:8, T:2)", topics: "Defining class, Data members, Methods, Constructors, Instances, Inheritance types, super(), Identity operator; Creating/importing Modules & Packages, Variable scope, Virtual environments, Installing packages, math & datetime packages." },
+      { unit: "Unit 5", title: "Exception Handling and Multithreading", periods: "10P (L:8, T:2)", topics: "Types of errors, try/except/finally/else, raise, User-defined exceptions; Multithreading, Ways of creating threads (threading module), Thread methods & Synchronization." },
+      { unit: "Unit 6", title: "File Processing, GUI, Database, Regex & Packages", periods: "15P (L:12, T:3)", topics: "Working with files/folders, MySQL DB connectivity, Tkinter GUI & Geometry Managers, Widgets & Events, Regular expressions, Installing/using numpy, pandas, matplotlib, sklearn." }
+    ],
+    lab: "Paired with CS-408 Python Programming Lab (45 Periods)."
+  },
+  {
+    code: "CS-404",
+    name: "Relational Database Management Systems",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "DB Concepts, ER & Relational Models, Normalization & SQL, Functions/Subqueries/Joins, Schema Objects & PL/SQL, Advanced PL/SQL",
+    unitList: [
+      { unit: "Unit 1", title: "Concepts of Database", periods: "10P (L:8, T:2)", topics: "Characteristics of DB, DBMS concepts & applications, Data models, Schemas & Instances, Three-Schema Architecture & Data Independence, Database languages & interfaces, Centralized & Client/Server DBMS architectures, Classification of DBMS." },
+      { unit: "Unit 2", title: "Data Modeling Using ER Model & Relational Data Model", periods: "10P (L:8, T:2)", topics: "Entity types/sets, Attributes & keys (Super, Candidate, Primary), Relationship types/sets, Roles & structural constraints, ER Diagrams; Relational model constraints, Schemas, Update operations & constraint violations." },
+      { unit: "Unit 3", title: "Normalization, Transaction Processing & SQL Concepts", periods: "15P (L:12, T:3)", topics: "Functional dependencies, 1NF, 2NF, 3NF, BCNF; Transactions, ACID properties, Serializability, States of transactions; SQL pseudo columns, Data types, DDL, DML, TCL (COMMIT, ROLLBACK, SAVEPOINT), DCL statements." },
+      { unit: "Unit 4", title: "SQL Functions, Subqueries, Joins", periods: "10P (L:8, T:2)", topics: "SQL queries, Operators, Constraints, Numeric/String/Date/Aggregate/Scalar functions, Subqueries, JOIN statements, CROSS JOIN vs UNION." },
+      { unit: "Unit 5", title: "Management of Schema Objects and Concepts of PL/SQL", periods: "15P (L:12, T:3)", topics: "Indexes, Sequences, Synonyms, Views; PL/SQL Introduction, Data types, Naming conventions, Control statements, Sequential control (GOTO, NULL)." },
+      { unit: "Unit 6", title: "Advanced PL/SQL", periods: "15P (L:12, T:3)", topics: "Records, Subprograms, Functions, Stored Procedures (IN, OUT, IN OUT), RETURN, Recursion, Exceptions, Cursors (implicit/explicit), Triggers, Packages." }
+    ],
+    lab: "Paired with CS-409 Relational Database Management Systems Lab (45 Periods)."
+  },
+  {
+    code: "CS-405",
+    name: "Cryptography & Network Security",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "Cryptography Intro, Classical Encryption, Integrity & Signatures, Network/Internet Security, System Security, Firewalls & Ethics",
+    unitList: [
+      { unit: "Unit 1", title: "Introduction to Cryptography", periods: "10P (L:8, T:2)", topics: "Need & goals of network security, Classic vs Modern cryptography, Attacks, Mechanisms & Services, OSI Security Architecture, Network Security Model." },
+      { unit: "Unit 2", title: "Classical Encryption Techniques", periods: "14P (L:11, T:3)", topics: "Encryption/Decryption, Cryptanalysis, Cryptology, Symmetric Cipher Model; Substitution (Caesar, Monoalphabetic, Playfair, Hill, Polyalphabetic, One-Time Pad); Transposition (Rail Fence, Route, Columnar, Double, Myszkowski); Steganography (Image, Text, Audio, Video)." },
+      { unit: "Unit 3", title: "Cryptographic Integrity Techniques", periods: "12P (L:9, T:3)", topics: "Principles of Public Key Cryptosystems, Authentication requirements & functions, Message Authentication Codes (MAC), Hash functions, Digital Signatures." },
+      { unit: "Unit 4", title: "Network and Internet Security", periods: "12P (L:10, T:2)", topics: "Web security threats & approaches, HTTPS, Wireless security threats, Email security threats & protocols, IPSec (benefits & services)." },
+      { unit: "Unit 5", title: "System Security", periods: "15P (L:12, T:3)", topics: "Intruders & Intrusion Detection, Password management, Backdoor, Logic Bomb, Trojan Horses, Mobile Code, Multiple-Threat Malware; Viruses (nature, classification, macro, email) & Antivirus; Worms (Morris worm, mobile worms, countermeasures), Backup & recovery." },
+      { unit: "Unit 6", title: "Firewalls and Ethical Issues", periods: "12P (L:10, T:2)", topics: "Need, characteristics & types of Firewalls; Legal & Ethical issues, Cybercrime & Computer crime, Digital Rights Management (DRM) & user categories." }
+    ],
+    lab: "Theory & Tutorial course covering classical ciphers, MAC/hash integrity, IPSec, and firewall architectures."
+  },
+  {
+    code: "CS-406",
+    name: "Operating Systems",
+    category: "Theory",
+    scheme: "4:1:0",
+    periods: 75,
+    credits: 2.5,
+    marks: "CIE 60 (Mid1 20, Mid2 20, Internal 20) + SEE 40 (Min 14)",
+    units: "OS Intro, Process Management & Scheduling, Synchronization & Deadlocks, Memory Management, Virtual Memory, Disk & File Management",
+    unitList: [
+      { unit: "Unit 1", title: "Introduction to Operating Systems", periods: "10P (L:8, T:2)", topics: "Evolution & types of OS, Multiprogramming, Time sharing, Distributed & Real-time systems, Goals, Spooling & buffering, Multiprocessor systems, OS components & services, System calls, Single-user & Multi-user OS structures." },
+      { unit: "Unit 2", title: "Process Management", periods: "15P (L:12, T:3)", topics: "Sequential process, Process State Diagram, PCB, Process creation/termination, Threads & Multithreading, Schedulers, CPU scheduling criteria & algorithms (FCFS, SJF, Round Robin, Priority, Multilevel, Multilevel Feedback)." },
+      { unit: "Unit 3", title: "Synchronization and Deadlocks", periods: "12P (L:10, T:2)", topics: "Inter-Process Communication (IPC), Semaphores, Monitors; Deadlock principles & necessary conditions, Detection, Prevention, Avoidance (Banker's Algorithm), Recovery." },
+      { unit: "Unit 4", title: "Memory Management", periods: "12P (L:10, T:2)", topics: "Address binding, Dynamic loading & linking, Overlays, Swapping, Partition allocation, Fragmentation, Paging, Segmentation, Segmentation with paging." },
+      { unit: "Unit 5", title: "Virtual Memory Management", periods: "11P (L:8, T:3)", topics: "Benefits & techniques, Demand paging, Page replacement algorithms (FIFO, LRU, Optimal), Thrashing, Working set model & page fault frequency." },
+      { unit: "Unit 6", title: "Disk Scheduling and File Management", periods: "15P (L:12, T:3)", topics: "Disk structure & performance parameters, Disk scheduling policies (FCFS, SSTF, SCAN, C-SCAN, LOOK); File systems, File operations, Access methods, Directory structure organization, File protection." }
+    ],
+    lab: "Theory & Tutorial course covering CPU scheduling, Banker's algorithm, page replacement, and disk scheduling."
+  },
+  {
+    code: "CS-407",
+    name: "Java Programming Lab",
+    category: "Practical",
+    scheme: "1:0:2",
+    periods: 45,
+    credits: 1.25,
+    marks: "CIE 60 + SEE 40 (Coding 20, Execution 10, Viva 10 · Min 20)",
+    units: "Core Java, Inheritance/Interfaces, Packages/Applets, AWT Events, Exceptions, Multithreading & JDBC (31 Lab Outcomes)",
+    unitList: [
+      { unit: "Module 1", title: "Fundamental Java Programs", periods: "6P", topics: "Control/iterative statements, 2D matrix addition & multiplication, command-line arguments, constructors & overloading, String class methods." },
+      { unit: "Module 2", title: "Inheritance & Interfaces", periods: "7P", topics: "Single, hierarchical & multilevel inheritance, this & super keywords, method overriding, final keyword, interfaces & multiple inheritance." },
+      { unit: "Module 3", title: "Packages & Applets", periods: "7P", topics: "Creating & importing user-defined packages, adding classes to packages, Applet life cycle and sample Applets." },
+      { unit: "Module 4", title: "AWT Controls & Event Handling", periods: "10P", topics: "AWT controls (Label, Button, Checkbox, Choice, List, Scrollbar, TextField, TextArea), Delegation Event Model, Mouse & Keyboard event listeners." },
+      { unit: "Module 5", title: "Exception Handling", periods: "8P", topics: "Built-in & user-defined exceptions, try-catch-finally, multi-catch, nested try, throw & throws." },
+      { unit: "Module 6", title: "Multithreaded Programming & JDBC", periods: "8P", topics: "Creating threads (Thread class & Runnable), priorities, synchronization, inter-thread communication, deadlock demo, JDBC DB connection & DDL/DML queries." }
+    ],
+    lab: "31 hands-on Java programming exercises covering OOP, AWT/Events, Exceptions, Threads, and JDBC."
+  },
+  {
+    code: "CS-408",
+    name: "Python Programming Lab",
+    category: "Practical",
+    scheme: "1:0:2",
+    periods: 45,
+    credits: 1.25,
+    marks: "CIE 60 + SEE 40 (Min 20)",
+    units: "Python IDE, Loops/Matrices, Data Structures, Classes/Packages, Threads/Exceptions, File I/O, Tkinter GUI, MySQL & NumPy/Pandas",
+    unitList: [
+      { unit: "Module 1", title: "Introduction & Basics of Python", periods: "5P", topics: "Python IDE setup, interactive mode, variables, expressions, arithmetic & boolean operators." },
+      { unit: "Module 2", title: "Conditionals & Loops", periods: "8P", topics: "Factorial, Armstrong number, area calculations, Fibonacci series using if-else, while, and for loops." },
+      { unit: "Module 3", title: "Functions, Strings & Data Structures", periods: "8P", topics: "Matrix addition & multiplication, recursion, string slicing, operations on Lists, Tuples, Sets, and Dictionaries." },
+      { unit: "Module 4", title: "Classes, Modules & Packages", periods: "8P", topics: "Classes, constructors, inheritance, super(), creating/importing custom modules & packages, virtual environments." },
+      { unit: "Module 5", title: "Exception Handling & Multithreading", periods: "8P", topics: "try/except/finally/else, custom exceptions, threading module, thread synchronization." },
+      { unit: "Module 6", title: "File Processing, GUI, Database & Packages", periods: "8P", topics: "File open/read/write/append, Tkinter GUI widgets & geometry managers with events, MySQL DB connection (DDL/DML & stored procedures), installing numpy, pandas & matplotlib." }
+    ],
+    lab: "15 structured Python lab exercises spanning basics to Tkinter GUI, MySQL connectivity, and Data Science libraries."
+  },
+  {
+    code: "CS-409",
+    name: "Relational Database Management Systems Lab",
+    category: "Practical",
+    scheme: "1:0:2",
+    periods: 45,
+    credits: 1.25,
+    marks: "CIE 60 + SEE 40 (Min 20)",
+    units: "Oracle/MySQL Setup, ER Diagrams, DDL/DML/TCL, Functions/Joins/Subqueries, Views/Sequences/Indexes, PL/SQL & Triggers",
+    unitList: [
+      { unit: "Module 1", title: "Concepts of Databases", periods: "2P", topics: "Install and configure Oracle / MySQL database server and client tools." },
+      { unit: "Module 2", title: "Data Modeling (ER & Relational Model)", periods: "3P", topics: "Design ER diagrams (University, Hotel, Library management) and map entities/relationships to relational schemas." },
+      { unit: "Module 3", title: "Normalization, Transaction Processing & SQL Concepts", periods: "8P", topics: "DDL & DML commands (CREATE, INSERT, UPDATE, ALTER, SELECT), WHERE/ORDER/IN/LIKE/AND/OR/NOT, TCL (COMMIT, ROLLBACK, SAVEPOINT)." },
+      { unit: "Module 4", title: "SQL Functions & Subqueries", periods: "10P", topics: "Numeric, string, date, aggregate & scalar functions, set operators, nested subqueries, SQL joins." },
+      { unit: "Module 5", title: "SQL & Management of Schema Objects", periods: "10P", topics: "Integrity constraints, Sequences, Synonyms, Indexes, and Views." },
+      { unit: "Module 6", title: "PL/SQL", periods: "12P", topics: "PL/SQL control statements, Functions, Recursion, Stored Procedures (IN/OUT/IN OUT), Exception handling, Implicit/Explicit Cursors, Triggers, and Packages." }
+    ],
+    lab: "29 practical RDBMS & PL/SQL exercises using Oracle / MySQL."
+  },
+  {
+    code: "HU-410",
+    name: "Employability Skills Lab",
+    category: "Practical",
+    scheme: "15:0:30",
+    periods: 45,
+    credits: 1.25,
+    marks: "CIE 60 + SEE 40 (Min 20)",
+    units: "Presentation Skills, JAM, Group Discussion, Interview Skills, Workplace Ethics & Gender Sensitization, Workplace Writing",
+    unitList: [
+      { unit: "Module 1", title: "Presentation Skills", periods: "9P (L:3, P:6)", topics: "PPT design guidelines, structuring opening/body/conclusion, body language, eye contact, handling Q&A." },
+      { unit: "Module 2", title: "JAM (Just A Minute)", periods: "6P (L:2, P:4)", topics: "Spontaneous 1-minute speaking, fluency, vocabulary, avoiding hesitation, repetition, and deviation." },
+      { unit: "Module 3", title: "Group Discussion", periods: "9P (L:3, P:6)", topics: "Purpose & types of GD, initiating/interrupting/summarizing phrases, Dos & Don'ts, teamwork." },
+      { unit: "Module 4", title: "Interview Skills", periods: "6P (L:2, P:4)", topics: "Face-to-face & telephonic interviews, pre/during/post interview preparation, common FAQs, grooming & attire." },
+      { unit: "Module 5", title: "Workplace Awareness & Professional Ethics", periods: "9P (L:3, P:6)", topics: "Workplace etiquette, professional relationships, gender sensitization, professional ethics." },
+      { unit: "Module 6", title: "Writing Skills at Workplace", periods: "6P (L:2, P:4)", topics: "Formal emails, Notice, Agenda, Minutes of Meeting, Circular Memo, and Press Release drafting." }
+    ],
+    lab: "45 periods (3 periods/week) of interactive communication, GD, mock interviews, and workplace documentation."
+  }
+];
+
+const suppTimetableData = {
+  ref: "SBTET-EE-2/DE-2/16/2019-EE-2-Part (3)",
+  date: "03-11-2026 (Signed 19-11-2026 by Akuti Pullaiah, Secretary, SBTET Telangana)",
+  website: "https://www.sbtet.telangana.gov.in",
+  contacts: "dysecy2-sbtet@telangana.gov.in · jssbtetts@gmail.com",
+  sems: {
+    "4SEM": {
+      label: "C-24 IV Semester",
+      time: "12:15 PM – 02:15 PM",
+      rows: [
+        { date: "15-12-2026", pcode: "244001", code: "SC-401", name: "Advanced Engineering Mathematics" },
+        { date: "17-12-2026", pcode: "244033", code: "CS-402", name: "Java Programming" },
+        { date: "19-12-2026", pcode: "244034", code: "CS-403", name: "Python Programming" },
+        { date: "22-12-2026", pcode: "244035", code: "CS-404", name: "Relational Database Management Systems" },
+        { date: "24-12-2026", pcode: "244036", code: "CS-405", name: "Cryptography & Network Security" },
+        { date: "29-12-2026", pcode: "244037", code: "CS-406", name: "Operating Systems" }
+      ]
+    },
+    "3SEM": {
+      label: "C-24 III Semester",
+      time: "12:15 PM – 02:15 PM",
+      rows: [
+        { date: "14-12-2026", pcode: "243001", code: "SC-301", name: "Applied Engineering Mathematics" },
+        { date: "16-12-2026", pcode: "243034", code: "EC-302", name: "Digital Electronics" },
+        { date: "18-12-2026", pcode: "243030", code: "CS-303", name: "Data Structures Through C" },
+        { date: "21-12-2026", pcode: "243031", code: "CS-304", name: "Oops Through C++" },
+        { date: "23-12-2026", pcode: "243032", code: "CS-305", name: "Computer Organisation and Architecture" },
+        { date: "28-12-2026", pcode: "243033", code: "CS-306", name: "Computer Networks" }
+      ]
+    },
+    "2SEM": {
+      label: "C-24 II Semester",
+      time: "09:30 AM – 11:30 AM",
+      rows: [
+        { date: "15-12-2026", pcode: "242001", code: "HU-201", name: "Advanced English" },
+        { date: "17-12-2026", pcode: "242002", code: "SC-202", name: "Engineering Mathematics" },
+        { date: "19-12-2026", pcode: "242003", code: "SC-203", name: "Applied Physics" },
+        { date: "22-12-2026", pcode: "242004", code: "SC-204", name: "Applied Engineering Chemistry" },
+        { date: "24-12-2026", pcode: "242005", code: "CS-205", name: "Programming In C" },
+        { date: "29-12-2026", pcode: "242013", code: "CS-206", name: "Web Technologies" }
+      ]
+    },
+    "1SEM": {
+      label: "C-24 I Semester",
+      time: "09:30 AM – 11:30 AM",
+      rows: [
+        { date: "14-12-2026", pcode: "241001", code: "HU-101", name: "Basic English" },
+        { date: "16-12-2026", pcode: "241002", code: "SC-102", name: "Basic Engineering Mathematics" },
+        { date: "18-12-2026", pcode: "241003", code: "SC-103", name: "Basic Physics" },
+        { date: "21-12-2026", pcode: "241004", code: "SC-104", name: "General Engineering Chemistry" },
+        { date: "23-12-2026", pcode: "241018", code: "CS-105", name: "Computer Fundamentals & Hardware" },
+        { date: "28-12-2026", pcode: "241019", code: "CS-106", name: "Basic Electrical & Electronics Engineering" }
+      ]
+    }
+  }
+};
+
+let notificationsData = [
+  { id: 0, title: "Diploma Supplementary Examinations Notification (Dec-2026)", body: "SBTET Telangana communicated Time Table for C-21 (I–VI Sem), C-24 (I–IV Sem) & ER-2020 Supplementary Exams starting 14-12-2026. Ref: SBTET-EE-2/DE-2/16/2019-EE-2-Part (3), Dt: 03-11-2026.", tag: "SBTET Exam", date: "Dec 2026", hasTimetable: true },
+  { id: 1, title: "Slip Test 3 Marks Published", body: "Section B (Mounika) and Section C (Kavya) slip test scores are updated in the portal.", tag: "Academic", date: "Dec 2026" },
+  { id: 2, title: "Practical Records & Observation Submission", body: "Submit completed lab records (10/10) to respective subject faculty before mid exams.", tag: "Lab", date: "Dec 2026" },
+  { id: 3, title: "Winter Internships & Polytechnic Hackathon", body: "Students can view and register interest directly from the Home page without login.", tag: "Events", date: "Dec 2026" },
+  { id: 4, title: "Attendance Requirement (75 Days)", body: "Maintain at least 75 days present out of 100 working days as per SBTET Telangana norms to avoid condonation.", tag: "SBTET", date: "Dec 2026" }
+];
+
+function safeGet(k, fallback) {
+  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+}
+
+let savedRegistrations = safeGet("sc_registrations", []);
+let attendanceLog = safeGet("sc_attendance_log", {});
+
+// State: role can be "Guest", "Student", "Faculty", "HOD"
+let session = {
+  role: "Guest",
+  name: "Guest Visitor",
+  pin: "",
+  facultyName: "Mounika",
+  sectionFilter: ""
+};
+let currentView = "home"; // "home" or one of allPages.id
+
+function setFontSize(px) { document.documentElement.style.fontSize = px + "px"; }
+
+function showToast(msg) {
+  const root = document.getElementById("toastRoot");
+  root.innerHTML = `<div class="toast">${msg}</div>`;
+  setTimeout(() => { root.innerHTML = ""; }, 2800);
+}
+
+function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+
+// Role Access Functions
+function closeAllDropdowns() {
+  document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open"));
+  const navLinks = document.getElementById("navLinks");
+  if (navLinks) navLinks.classList.remove("open");
+}
+
+function toggleDropdown(btn, e) {
+  if (e) e.stopPropagation();
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains("open");
+  closeAllDropdowns();
+  if (!wasOpen) item.classList.add("open");
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".navbar")) closeAllDropdowns();
+});
+
+function showStudentLogin() {
+  closeAllDropdowns();
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead">
+          <h2>🎓 Student Portal Access</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <p class="muted" style="margin-top:0">No password required. Enter your PIN number to view your personal attendance, marks, records, and semester results.</p>
+        <div class="field">
+          <label>Student PIN Number (B Sec: 25259-CS-061–120 · C Sec: 25259-CS-121–179)</label>
+          <input class="input" id="studentPinInput" placeholder="e.g. 25259-CS-061" value="25259-CS-061" onkeydown="if(event.key==='Enter')loginStudent()">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn small secondary" onclick="document.getElementById('studentPinInput').value='25259-CS-061'">Try B Sec (061)</button>
+          <button class="btn small secondary" onclick="document.getElementById('studentPinInput').value='25259-CS-121'">Try C Sec (121)</button>
+        </div>
+        <button class="btn" style="width:100%" onclick="loginStudent()">Open My Student Portal →</button>
+      </div>
+    </div>`;
+}
+
+function loginStudent() {
+  const pin = (document.getElementById("studentPinInput").value || "").trim().toUpperCase();
+  const stu = students.find(s => s.pin === pin);
+  if (!stu) {
+    showToast("PIN not found. Use 25259-CS-061 to 25259-CS-179.");
+    return;
+  }
+  session = { role: "Student", name: stu.name, pin: stu.pin, facultyName: "", sectionFilter: stu.section };
+  closeModal();
+  updateAuthBar();
+  openModule("Dashboard");
+  showToast(`Welcome, ${stu.name} (${stu.pin})`);
+}
+
+function showHodLogin() {
+  closeAllDropdowns();
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead">
+          <h2>🔐 HOD Login</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <p class="muted" style="margin-top:0">Head of Department access for all 119 students (Section B &amp; Section C), faculty, and reports.</p>
+        <div class="field">
+          <label>Head of Department</label>
+          <input class="input" value="${hodName}" readonly>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input class="input" id="hodPassInput" type="password" placeholder="Enter HOD password" onkeydown="if(event.key==='Enter')loginHod()">
+        </div>
+        <button class="btn navy" style="width:100%" onclick="loginHod()">Sign In as HOD →</button>
+      </div>
+    </div>`;
+}
+
+function loginHod() {
+  const pw = document.getElementById("hodPassInput").value || "";
+  if (pw !== hodPassword) {
+    showToast("Incorrect HOD password.");
+    return;
+  }
+  session = { role: "HOD", name: hodName, pin: "", facultyName: "", sectionFilter: "" };
+  closeModal();
+  updateAuthBar();
+  openModule("Dashboard");
+  showToast(`Welcome, ${hodName} (HOD)`);
+}
+
+function logout() {
+  closeAllDropdowns();
+  session = { role: "Guest", name: "Guest Visitor", pin: "", facultyName: "Mounika", sectionFilter: "" };
+  updateAuthBar();
+  navigate("home");
+  showToast("Returned to Home Page");
+}
+
+function updateAuthBar() {
+  const box = document.getElementById("navAuthActions");
+  if (session.role === "Guest") {
+    box.innerHTML = `
+      <button class="btn small teal" onclick="showStudentLogin()">Student PIN</button>
+        <button class="btn small" onclick="showHodLogin()">HOD Login</button>`;
+  } else {
+    box.innerHTML = `
+      <span class="pill blue">${session.role}: ${session.name}</span>
+      <button class="btn small secondary" onclick="logout()">Sign Out</button>`;
+  }
+}
+
+function visibleStudents() {
+  if (session.role === "Student") return students.filter(s => s.pin === session.pin);
+  return students; // HOD or general faculty sees all
+}
+
+function updateActiveNav(view) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const map = {
+    home: "nav_home",
+    Internships: "nav_internships",
+    Hackathons: "nav_hackathons",
+    "Course Learning": "nav_learning",
+    Notifications: "nav_notifications",
+    Students: "nav_academics",
+    Faculty: "nav_academics",
+    Reports: "nav_academics"
+  };
+  const id = map[view] || "nav_services";
+  const btn = document.getElementById(id);
+  if (btn) btn.classList.add("active");
+}
+
+function navigate(view) {
+  closeAllDropdowns();
+  currentView = view;
+  updateActiveNav(view);
+  if (view === "home") {
+    document.getElementById("publicHome").classList.remove("hidden");
+    document.getElementById("portalShell").classList.add("hidden");
+    window.location.hash = "#/home";
+    renderHomeSections();
+  } else {
+    document.getElementById("publicHome").classList.add("hidden");
+    document.getElementById("portalShell").classList.remove("hidden");
+    const pg = allPages.find(p => p.id === view);
+    if (pg) window.location.hash = "#/" + pg.slug;
+    renderPortal();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openPublicModule(pageId) {
+  navigate(pageId);
+}
+
+function openModule(pageId) {
+  closeAllDropdowns();
+  const pg = allPages.find(p => p.id === pageId);
+  if (pg && pg.public) { navigate(pageId); return; }
+  if (session.role === "Guest") {
+    // Let user pick Student PIN, Faculty Direct (no login), or HOD
+    document.getElementById("modalRoot").innerHTML = `
+      <div class="modalback" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+          <div class="modalhead">
+            <h2>Open ${pageId}</h2>
+            <button class="close" onclick="closeModal()">✕</button>
+          </div>
+          <p class="muted">Choose how you want to open <b>${pageId}</b>:</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn teal" onclick="closeModal();showStudentLogin()">🎓 Student Access (PIN Only, No Password)</button>
+            <button class="btn navy" onclick="closeModal();showHodLogin()">🔐 HOD Login (Dr. Vamshi Krishna)</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+  navigate(pageId);
+}
+
+function renderHomeSections() {
+  document.getElementById("homeNotifList").innerHTML = notificationsData.slice(0, 3).map(n => `
+    <div class="notif-item">
+      <strong>${n.title}</strong>
+      <small>${n.body}</small>
+      ${n.hasTimetable ? `<div style="margin-top:6px"><button class="btn small saffron" onclick="viewSuppTimetableModal('4SEM')">View Exam Time Table →</button></div>` : ""}
+    </div>`).join("");
+
+  document.getElementById("homeInternshipCards").innerHTML = internshipsData.map(i => `
+    <div class="card">
+      <span class="pill blue">${i.mode} · ${i.duration}</span>
+      <h3 style="margin:10px 0 4px;font-size:15.5px;color:var(--navy)">${i.title}</h3>
+      <p class="muted" style="font-size:12.5px;margin:0 0 8px">${i.org}</p>
+      <p style="font-size:12.5px;margin:0 0 12px"><b>Skills:</b> ${i.skills}</p>
+      <button class="btn small" onclick="registerInterest('Internship','${i.title}')">Apply / Register</button>
+    </div>`).join("");
+
+  document.getElementById("homeHackathonCards").innerHTML = hackathonsData.map(h => `
+    <div class="card">
+      <span class="pill green">${h.status}</span>
+      <h3 style="margin:10px 0 4px;font-size:15.5px;color:var(--navy)">${h.title}</h3>
+      <p class="muted" style="font-size:12.5px;margin:0 0 8px">${h.theme}</p>
+      <p style="font-size:12.5px;margin:0 0 12px">📅 ${h.date} · 👥 ${h.team}</p>
+      <button class="btn small teal" onclick="registerInterest('Hackathon','${h.title}')">Register Team</button>
+    </div>`).join("");
+
+  document.getElementById("homeCourseCards").innerHTML = coursesData.map(c => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="pill teal">${c.code}</span>
+        <span class="pill ${c.category === 'Practical' ? 'saffron' : 'blue'}">${c.category} · ${c.credits} Cr</span>
+      </div>
+      <h3 style="margin:10px 0 4px;font-size:15.5px;color:var(--navy)">${c.name}</h3>
+      <p class="muted" style="font-size:12.5px;margin:0 0 10px">${c.units}</p>
+      <button class="btn small secondary" onclick="viewCourseModal('${c.code}')">Open Syllabus &amp; Code →</button>
+    </div>`).join("");
+}
+
+function registerInterest(type, title) {
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead">
+          <h2>${type} Registration</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <p class="muted"><b>${title}</b> (Open to all Diploma CSE students — no login required)</p>
+        <div class="field"><label>Student PIN</label><input class="input" id="regPin" placeholder="e.g. 25259-CS-061" value="${session.pin}"></div>
+        <div class="field"><label>Student Name</label><input class="input" id="regName" placeholder="Full Name" value="${session.role==='Student'?session.name:''}"></div>
+        <button class="btn" style="width:100%" onclick="saveRegistration('${type}','${title}')">Submit Registration</button>
+      </div>
+    </div>`;
+}
+
+function saveRegistration(type, title) {
+  const pin = (document.getElementById("regPin").value || "").trim().toUpperCase();
+  const name = (document.getElementById("regName").value || "").trim();
+  if (!pin || !name) { showToast("Enter your PIN and Name."); return; }
+  savedRegistrations.push({ type, title, pin, name, date: new Date().toLocaleDateString() });
+  safeSet("sc_registrations", savedRegistrations);
+  closeModal();
+  showToast(`${type} interest recorded for ${pin}`);
+}
+
+function viewCourseModal(code) {
+  const c = coursesData.find(x => x.code === code);
+  if (!c) return;
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal wide">
+        <div class="modalhead">
+          <h2>${c.code}: ${c.name}</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="notice">
+          <b>SBTET Telangana C-24 IV Semester CSE</b> · ${c.category} · Scheme (L:T:P): <b>${c.scheme}</b> · <b>${c.periods} Periods</b> · <b>${c.credits} Credits</b><br>
+          <small>${c.marks}</small>
+        </div>
+        ${(c.unitList || []).map(u => `
+          <div class="unit-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h4>${u.unit}: ${u.title}</h4>
+              <span class="pill blue">${u.periods}</span>
+            </div>
+            <p>${u.topics}</p>
+          </div>`).join("")}
+        <p style="font-size:13px;margin:10px 0 14px"><b>Lab / Practical Details:</b> ${c.lab}</p>
+        <button class="btn small" onclick="closeModal();showToast('${c.code} syllabus marked as reviewed')">Mark as Reviewed ✓</button>
+      </div>
+    </div>`;
+}
+
+function viewSuppTimetableModal(semKey = "4SEM") {
+  const sem = suppTimetableData.sems[semKey] || suppTimetableData.sems["4SEM"];
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal wide">
+        <div class="modalhead">
+          <h2>📅 Diploma Supplementary Exam Time Table (Dec-2026)</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="notice">
+          <b>Ref:</b> ${suppTimetableData.ref} · <b>Dt:</b> ${suppTimetableData.date}<br>
+          <b>Official Portal:</b> <a href="${suppTimetableData.website}" target="_blank" rel="noopener">${suppTimetableData.website}</a> · <b>Queries:</b> ${suppTimetableData.contacts}
+        </div>
+        <div class="tab-row">
+          ${Object.keys(suppTimetableData.sems).map(k => `
+            <button class="btn small ${k === semKey ? '' : 'secondary'}" onclick="viewSuppTimetableModal('${k}')">${suppTimetableData.sems[k].label}</button>
+          `).join("")}
+        </div>
+        <p style="margin:0 0 10px;font-size:13px"><b>${sem.label} (CSE)</b> · Session Timing: <span class="pill saffron">${sem.time}</span></p>
+        ${renderTable(["Exam Date", "PCODE", "Subject Code", "Subject Name"],
+          sem.rows.map(r => `<tr><td><b>${r.date}</b></td><td>${r.pcode}</td><td><span class="pill teal">${r.code}</span></td><td>${r.name}</td></tr>`)
+        )}
+      </div>
+    </div>`;
+}
+
+function renderPortal() {
+  document.getElementById("sidebarUser").textContent = session.name;
+  document.getElementById("sidebarRole").textContent =
+    session.role === "Student" ? `Student · ${session.pin} (Sec ${session.sectionFilter})` :
+    session.role === "HOD" ? "Head of Department (Full Access)" : "Public Visitor";
+
+  const available = allPages.filter(p => session.role !== "Guest" || p.public);
+  document.getElementById("sideNavList").innerHTML = available.map(p => `
+    <button class="sidebtn ${currentView === p.id ? "active" : ""}" onclick="navigate('${p.id}')">
+      <span>${p.icon}</span><span>${p.id}</span>
+    </button>`).join("");
+
+  renderPageContent();
+}
+
+function statusPill(val) {
+  if (!Number.isFinite(val)) return '<span class="pill">Not entered</span>';
+  return val >= 75 ? '<span class="pill green">Good</span>' : val >= 65 ? '<span class="pill orange">Warning</span>' : '<span class="pill red">Critical</span>';
+}
+function attPct(s) {
+  if (!Number.isFinite(s.daysPresent) || !Number.isFinite(s.totalDays) || s.totalDays <= 0) return null;
+  return Math.round((s.daysPresent / s.totalDays) * 100);
+}
+function attDaysLabel(s) {
+  if (!Number.isFinite(s.daysPresent) || !Number.isFinite(s.totalDays)) return "—";
+  return `${s.daysPresent} / ${s.totalDays} days`;
+}
+
+function renderTable(headers, rows) {
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.join("") : `<tr><td colspan="${headers.length}" class="empty">No matching records found.</td></tr>`}</tbody></table></div>`;
+}
+
+function renderPageContent() {
+  const el = document.getElementById("pageContent");
+  const list = visibleStudents();
+  const canEdit = session.role === "HOD";
+  const topBar = (title, desc, extra = "") => `<div class="toolbar"><div><h2>${title}</h2><p>${desc}</p></div><div>${extra}</div></div>`;
+
+  if (currentView === "Dashboard") {
+    const good = list.filter(s => attPct(s) !== null && attPct(s) >= 75).length;
+    const warn = list.filter(s => attPct(s) !== null && attPct(s) >= 65 && attPct(s) < 75).length;
+    const crit = list.filter(s => attPct(s) !== null && attPct(s) < 65).length;
+    const secB = list.filter(s => s.section === "B").length;
+    const secC = list.filter(s => s.section === "C").length;
+    el.innerHTML = topBar(`Dashboard — ${session.name}`, `Role: ${session.role} · Section B Coord: Mounika (061–120) · Section C Coord: Kavya (121–179)`) +
+      `<div class="grid">
+        <div class="card stat-card"><div><div class="muted">Visible Students</div><div class="num">${list.length}</div><small class="muted">Sec B: ${secB} · Sec C: ${secC}</small></div><div class="iconbox">👥</div></div>
+        <div class="card stat-card"><div><div class="muted">≥ 75 Days Present</div><div class="num">${good}</div><small class="muted">Good standing (≥75%)</small></div><div class="iconbox">🟢</div></div>
+        <div class="card stat-card"><div><div class="muted">65 – 74 Days</div><div class="num">${warn}</div><small class="muted">Condonation risk</small></div><div class="iconbox">🟠</div></div>
+        <div class="card stat-card"><div><div class="muted">Below 65 Days</div><div class="num">${crit}</div><small class="muted">Critical alert</small></div><div class="iconbox">🔴</div></div>
+      </div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy)">Attendance Distribution</h3>
+          <div class="chartbars">
+            ${[["≥75 Days", good], ["65–74 Days", warn], ["<65 Days", crit]].map(a => `
+              <div class="baritem"><div class="bar" style="height:${Math.max(10, (a[1]/Math.max(1,list.length))*120)}px"></div>${a[0]}<br><b>${a[1]}</b></div>`).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy)">Quick Page Navigation</h3>
+          <div class="grid two" style="gap:8px">
+            <button class="btn secondary small" onclick="navigate('Attendance')">◷ Attendance</button>
+            <button class="btn secondary small" onclick="navigate('Slip Test Marks')">✎ Slip Test Marks</button>
+            <button class="btn secondary small" onclick="navigate('Records & Observation')">▤ Records &amp; Obs.</button>
+            <button class="btn secondary small" onclick="navigate('Mid Results')">▥ Mid Results</button>
+            <button class="btn secondary small" onclick="navigate('Semester Results')">🎓 Sem Results</button>
+            <button class="btn secondary small" onclick="navigate('Reports')">📄 Reports</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  else if (currentView === "Students") {
+    el.innerHTML = topBar("Students Directory", "Section B (25259-CS-061 to 120 · Mounika) & Section C (25259-CS-121 to 179 · Kavya)",
+      session.role === "HOD" ? `<button class="btn small" onclick="openAddStudent()">＋ Add Student</button>` : "") +
+      `<div class="filters">
+        <input class="search" id="stuSearch" placeholder="Search by Name or PIN..." oninput="filterStudentRows()">
+        <select class="select" id="stuSecFilter" onchange="filterStudentRows()">
+          <option value="">All Sections</option>
+          <option value="B">Section B (061–120 · Mounika)</option>
+          <option value="C">Section C (121–179 · Kavya)</option>
+        </select>
+      </div>
+      <div id="stuTableWrap">${buildStudentRows(list)}</div>`;
+  }
+
+  else if (currentView === "Faculty") {
+    el.innerHTML = topBar("CSE Faculty Directory", "Head of Department: Dr. Vamshi Krishna · 10 CSE Faculty Members") +
+      `<div class="notice"><b>HOD:</b> Dr. Vamshi Krishna (Password protected) · <b>B Section Coordinator (25259-CS-061 to 120):</b> Mounika · <b>C Section Coordinator (25259-CS-121 to 179):</b> Kavya</div>` +
+      renderTable(["Faculty ID", "Name", "Role / Designation", "Assigned Section", "Primary Subject"], [
+        `<tr><td><b>HOD-CSE</b></td><td><b>${hodName}</b></td><td>Head of Department</td><td>All Sections (B &amp; C)</td><td>Department Administration</td></tr>`,
+        ...facultyList.map(f => `<tr><td>${f.id}</td><td><b>${f.name}</b></td><td>${f.role}</td><td>${f.section === "All" ? "B &amp; C" : "Section " + f.section}</td><td>${f.subject}</td></tr>`)
+      ]);
+  }
+
+  else if (currentView === "Attendance") {
+    const g = list.filter(s => attPct(s) !== null && attPct(s) >= 75).length;
+    const w = list.filter(s => attPct(s) !== null && attPct(s) >= 65 && attPct(s) < 75).length;
+    const c = list.filter(s => attPct(s) !== null && attPct(s) < 65).length;
+    el.innerHTML = topBar("Attendance (Days Present)", "SBTET Telangana standard: Minimum 75 days out of 100 working days (75%) required. Click a category card to filter.",
+      canEdit ? `<button class="btn small" onclick="openAttendanceRegister()">📝 Mark Today's Attendance</button>` : "") +
+      `<div class="att-cards">
+        <button class="att-card good" onclick="filterAttCat('good')"><strong>${g}</strong><b>75+ Days Present</b><div class="muted" style="font-size:12px">Eligible for Exams</div></button>
+        <button class="att-card warn" onclick="filterAttCat('warn')"><strong>${w}</strong><b>65 – 74 Days Present</b><div class="muted" style="font-size:12px">Condonation Category</div></button>
+        <button class="att-card bad" onclick="filterAttCat('bad')"><strong>${c}</strong><b>Below 65 Days Present</b><div class="muted" style="font-size:12px">Detention Risk</div></button>
+      </div>
+      <div id="attTableWrap">${buildStudentRows(list)}</div>`;
+  }
+
+  else if (currentView === "Behaviour") {
+    el.innerHTML = topBar("Behaviour & Conduct", "Classroom discipline, participation, and faculty remarks") +
+      renderTable(["PIN", "Student Name", "Section", "Behaviour Rating", "Coordinator", canEdit ? "Update" : "Remarks"],
+        list.map(s => `<tr>
+          <td>${s.pin}</td><td><b>${s.name}</b></td><td>Sec ${s.section}</td>
+          <td><span class="pill ${s.behaviour==='Excellent'?'green':s.behaviour==='Good'?'blue':s.behaviour==='Satisfactory'?'orange':'red'}">${s.behaviour}</span></td>
+          <td>${s.section === "B" ? "Mounika" : "Kavya"}</td>
+          <td>${canEdit ? `<button class="btn small secondary" onclick="editBehaviour('${s.pin}')">Edit</button>` : "Maintain steady progress"}</td>
+        </tr>`));
+  }
+
+  else if (currentView === "Slip Test Marks") {
+    el.innerHTML = topBar("Slip Test Marks", "Slip Test 1, 2, 3 scores and average percentage",
+      canEdit ? `<button class="btn small" onclick="openEditMarks()">＋ Enter Slip Test Marks</button>` : "") +
+      renderTable(["PIN", "Student Name", "Section", "Slip Test 1", "Slip Test 2", "Slip Test 3", "Average"],
+        list.map(s => {
+          const avg = Number.isFinite(s.slip) ? Math.round((s.slip + s.slip2 + s.slip3) / 3) + "%" : "Not entered";
+          return `<tr><td>${s.pin}</td><td><b>${s.name}</b></td><td>Sec ${s.section}</td><td>${s.slip ?? "—"}</td><td>${s.slip2 ?? "—"}</td><td>${s.slip3 ?? "—"}</td><td><b>${avg}</b></td></tr>`;
+        }));
+  }
+
+  else if (currentView === "Records & Observation") {
+    el.innerHTML = topBar("Records & Observation", "Laboratory record completion and observation verification",
+      canEdit ? `<button class="btn small" onclick="openEditRecords()">✎ Update Record Status</button>` : "") +
+      renderTable(["PIN", "Student Name", "Section", "Lab Records", "Observation", "Status"],
+        list.map(s => `<tr><td>${s.pin}</td><td><b>${s.name}</b></td><td>Sec ${s.section}</td><td><b>${s.records}</b></td><td>Verified</td><td><span class="pill ${s.records==='10/10'?'green':'orange'}">${s.records==='10/10'?'Completed':'In Progress'}</span></td></tr>`));
+  }
+
+  else if (currentView === "Mid Results") {
+    el.innerHTML = topBar("Mid Results", "Subject-wise Mid Examination scores (Java, CN, DSC, COA)") +
+      renderTable(["PIN", "Student Name", "Section", "Java", "CN", "DSC", "COA", "Mid Avg"],
+        list.map(s => {
+          const avg = Number.isFinite(s.java) ? Math.round((s.java + s.cn + s.dsc + s.coa) / 4) + "%" : "—";
+          return `<tr><td>${s.pin}</td><td><b>${s.name}</b></td><td>Sec ${s.section}</td><td>${s.java ?? "—"}</td><td>${s.cn ?? "—"}</td><td>${s.dsc ?? "—"}</td><td>${s.coa ?? "—"}</td><td><b>${avg}</b></td></tr>`;
+        }));
+  }
+
+  else if (currentView === "Semester Results") {
+    el.innerHTML = topBar("Semester Results", "SBTET-style Consolidated Subject Marks & Result Status",
+      `<button class="btn small secondary no-print" onclick="window.print()">🖨 Print Memo</button>`) +
+      renderTable(["PIN", "Student Name", "Sec", "Java", "CN", "DSC", "COA", "Total / 400", "Result"],
+        list.map(s => {
+          const has = Number.isFinite(s.java);
+          const tot = has ? s.java + s.cn + s.dsc + s.coa : 0;
+          const pass = has && s.java >= 35 && s.cn >= 35 && s.dsc >= 35 && s.coa >= 35;
+          return `<tr><td>${s.pin}</td><td><b>${s.name}</b></td><td>${s.section}</td><td>${s.java ?? "—"}</td><td>${s.cn ?? "—"}</td><td>${s.dsc ?? "—"}</td><td>${s.coa ?? "—"}</td><td><b>${has ? tot + "/400" : "Not entered"}</b></td><td>${has ? (pass ? '<span class="pill green">PASS</span>' : '<span class="pill red">BACKLOG</span>') : '<span class="pill">Pending</span>'}</td></tr>`;
+        }));
+  }
+
+  else if (currentView === "Internships") {
+    el.innerHTML = topBar("Internships", "Publicly accessible internship opportunities for Diploma CSE students") +
+      `<div class="grid two">${internshipsData.map(i => `
+        <div class="card">
+          <span class="pill blue">${i.mode} · ${i.duration}</span>
+          <h3 style="margin:10px 0 4px;color:var(--navy)">${i.title}</h3>
+          <p class="muted" style="margin:0 0 8px">${i.org}</p>
+          <p style="font-size:13px"><b>Skills:</b> ${i.skills}<br><b>Outcome:</b> ${i.stipend}</p>
+          <button class="btn small" onclick="registerInterest('Internship','${i.title}')">Apply / Register Interest</button>
+        </div>`).join("")}</div>`;
+  }
+
+  else if (currentView === "Hackathons") {
+    el.innerHTML = topBar("Hackathons", "Coding competitions, innovation challenges, and project expos") +
+      `<div class="grid two">${hackathonsData.map(h => `
+        <div class="card">
+          <span class="pill green">${h.status}</span>
+          <h3 style="margin:10px 0 4px;color:var(--navy)">${h.title}</h3>
+          <p class="muted" style="margin:0 0 8px">${h.theme}</p>
+          <p style="font-size:13px">📅 ${h.date} · 👥 Team: ${h.team}</p>
+          <button class="btn small teal" onclick="registerInterest('Hackathon','${h.title}')">Register Team</button>
+        </div>`).join("")}</div>`;
+  }
+
+  else if (currentView === "Course Learning") {
+    el.innerHTML = topBar("Course Learning — IV Sem C-24 CSE", "All 10 SBTET C-24 IV Semester CSE Subjects, Subject Codes & Unit-Wise Syllabus") +
+      `<div class="tab-row">
+        <button class="btn small" id="flt_all" onclick="filterCourses('All')">All Subjects (${coursesData.length})</button>
+        <button class="btn small secondary" id="flt_th" onclick="filterCourses('Theory')">Theory (${coursesData.filter(c=>c.category==='Theory').length})</button>
+        <button class="btn small secondary" id="flt_pr" onclick="filterCourses('Practical')">Labs (${coursesData.filter(c=>c.category==='Practical').length})</button>
+      </div>
+      <div class="grid three" id="courseLearningGrid">${renderCourseCardsHtml(coursesData)}</div>`;
+  }
+
+  else if (currentView === "Notifications") {
+    el.innerHTML = topBar("Notifications", "Department announcements, SBTET exam circulars, and coordinator notices",
+      canEdit ? `<button class="btn small" onclick="openAddNotification()">＋ Post Notice</button>` : "") +
+      `<div class="grid two">${notificationsData.map(n => `
+        <div class="card">
+          <span class="pill ${n.hasTimetable ? 'saffron' : 'blue'}">${n.tag}</span> <small class="muted">${n.date}</small>
+          <h3 style="margin:8px 0 5px;color:var(--navy)">${n.title}</h3>
+          <p class="muted" style="margin:0 0 ${n.hasTimetable ? '10px' : '0'};font-size:13px">${n.body}</p>
+          ${n.hasTimetable ? `<button class="btn small saffron" onclick="viewSuppTimetableModal('4SEM')">View Exam Time Table →</button>` : ""}
+        </div>`).join("")}</div>`;
+  }
+
+  else if (currentView === "Reports") {
+    el.innerHTML = topBar("Reports", "Download CSV or print formatted department and student reports",
+      `<button class="btn small" onclick="downloadCsvReport()">⬇ Download CSV (${list.length} Students)</button>`) +
+      `<div class="grid three">
+        ${["Attendance Summary Report", "Section B (Mounika) Report", "Section C (Kavya) Report", "Slip Test Performance Report", "Records & Observation Report", "Semester Result Sheet"].map(r => `
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--navy)">📄 ${r}</h3>
+            <p class="muted" style="font-size:12.5px">Covers ${list.length} student record(s) in current view.</p>
+            <button class="btn small secondary no-print" onclick="window.print()">Print Report</button>
+          </div>`).join("")}
+      </div>`;
+  }
+}
+
+function renderCourseCardsHtml(list) {
+  return list.map(c => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="pill teal">${c.code}</span>
+        <span class="pill ${c.category === 'Practical' ? 'saffron' : 'blue'}">${c.category} · ${c.credits} Cr</span>
+      </div>
+      <h3 style="margin:10px 0 4px;color:var(--navy)">${c.name}</h3>
+      <p class="muted" style="font-size:12.5px;margin:0 0 8px">${c.units}</p>
+      <p style="font-size:12px;margin:0 0 10px"><b>Periods:</b> ${c.periods} (${c.scheme}) · <b>Units/Modules:</b> ${(c.unitList || []).length}</p>
+      <button class="btn small secondary" onclick="viewCourseModal('${c.code}')">Open Full Syllabus →</button>
+    </div>`).join("");
+}
+
+function filterCourses(cat) {
+  const filtered = cat === "All" ? coursesData : coursesData.filter(c => c.category === cat);
+  const grid = document.getElementById("courseLearningGrid");
+  if (grid) grid.innerHTML = renderCourseCardsHtml(filtered);
+  const bAll = document.getElementById("flt_all");
+  const bTh = document.getElementById("flt_th");
+  const bPr = document.getElementById("flt_pr");
+  if (bAll && bTh && bPr) {
+    bAll.className = "btn small " + (cat === "All" ? "" : "secondary");
+    bTh.className = "btn small " + (cat === "Theory" ? "" : "secondary");
+    bPr.className = "btn small " + (cat === "Practical" ? "" : "secondary");
+  }
+}
+
+function buildStudentRows(list) {
+  return renderTable(["S.No", "PIN", "Student Name", "Section", "Coordinator", "Days Present", "Attendance %", "Status", "Profile"],
+    list.map(s => {
+      const pct = attPct(s);
+      return `<tr>
+        <td>${s.serial ?? "—"}</td>
+        <td><b>${s.pin}</b></td>
+        <td>${s.name}</td>
+        <td>Sec ${s.section}</td>
+        <td>${s.section === "B" ? "Mounika" : s.section === "C" ? "Kavya" : "—"}</td>
+        <td><b>${attDaysLabel(s)}</b></td>
+        <td><b>${pct !== null ? pct + "%" : "—"}</b></td>
+        <td>${statusPill(pct)}</td>
+        <td><button class="btn small secondary" onclick="viewProfile('${s.pin}')">View</button></td>
+      </tr>`;
+    }));
+}
+
+function filterStudentRows() {
+  const q = (document.getElementById("stuSearch").value || "").toLowerCase();
+  const sec = document.getElementById("stuSecFilter").value;
+  const filtered = visibleStudents().filter(s => (s.name.toLowerCase().includes(q) || s.pin.toLowerCase().includes(q)) && (!sec || s.section === sec));
+  document.getElementById("stuTableWrap").innerHTML = buildStudentRows(filtered);
+}
+
+function filterAttCat(cat) {
+  const filtered = visibleStudents().filter(s => attPct(s) !== null && (cat === "good" ? attPct(s) >= 75 : cat === "warn" ? attPct(s) >= 65 && attPct(s) < 75 : attPct(s) < 65));
+  document.getElementById("attTableWrap").innerHTML = buildStudentRows(filtered);
+}
+
+function viewProfile(pin) {
+  const s = students.find(x => x.pin === pin);
+  if (!s) return;
+  const avg = Number.isFinite(s.slip) ? Math.round((s.slip + s.slip2 + s.slip3) / 3) + "%" : "—";
+  const tot = Number.isFinite(s.java) ? (s.java + s.cn + s.dsc + s.coa) + "/400" : "—";
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead">
+          <h2>🎓 ${s.name}</h2>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+        <p class="muted" style="margin-top:0">${s.pin} · Section ${s.section} (Coordinator: ${s.section === "B" ? "Mounika" : "Kavya"})</p>
+        <div class="grid two">
+          <div class="card"><small class="muted">Days Present &amp; %</small><h3 style="margin:4px 0">${attDaysLabel(s)} (${attPct(s) !== null ? attPct(s) + "%" : "—"})</h3>${statusPill(attPct(s))}</div>
+          <div class="card"><small class="muted">Slip Test Avg</small><h3 style="margin:4px 0">${avg}</h3></div>
+          <div class="card"><small class="muted">Lab Records</small><h3 style="margin:4px 0">${s.records}</h3></div>
+          <div class="card"><small class="muted">Sem Total</small><h3 style="margin:4px 0">${tot}</h3></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openAddStudent() {
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Add Student (HOD)</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>PIN</label><input class="input" id="addPin" placeholder="25259-CS-180"></div>
+        <div class="field"><label>Full Name</label><input class="input" id="addName" placeholder="STUDENT NAME"></div>
+        <div class="field"><label>Section</label><select class="select" id="addSec"><option value="B">Section B (Mounika)</option><option value="C">Section C (Kavya)</option></select></div>
+        <button class="btn" style="width:100%" onclick="saveNewStudent()">Save Student</button>
+      </div>
+    </div>`;
+}
+
+function saveNewStudent() {
+  const pin = (document.getElementById("addPin").value || "").trim().toUpperCase();
+  const name = (document.getElementById("addName").value || "").trim().toUpperCase();
+  const section = document.getElementById("addSec").value;
+  if (!pin || !name) { showToast("Enter PIN and Name."); return; }
+  if (students.some(s => s.pin === pin)) { showToast("PIN already exists."); return; }
+  students.push({ serial: students.length + 1, pin, name, sem: "3", section, daysPresent: 85, totalDays: 100, slip: 75, slip2: 75, slip3: 75, java: 70, cn: 70, dsc: 70, coa: 70, records: "8/10", behaviour: "Good" });
+  closeModal();
+  renderPageContent();
+  showToast(`Added ${name} (${pin}) to Section ${section}`);
+}
+
+function openAttendanceRegister() {
+  const list = visibleStudents().slice(0, 25);
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Attendance Register</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>Date</label><input class="input" type="date" id="attRegDate" value="${new Date().toISOString().slice(0,10)}"></div>
+        <div style="max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px">
+          ${list.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${s.pin}</b> · ${s.name}</span><select class="select" id="att_${s.pin}"><option>Present</option><option>Absent</option></select></div>`).join("")}
+        </div>
+        <button class="btn" style="width:100%;margin-top:12px" onclick="closeModal();showToast('Attendance saved for selected date')">Save Attendance</button>
+      </div>
+    </div>`;
+}
+
+function editBehaviour(pin) {
+  const s = students.find(x => x.pin === pin);
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Update Behaviour — ${s.pin}</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>Rating</label><select class="select" id="behVal"><option>Excellent</option><option>Good</option><option>Satisfactory</option><option>Needs improvement</option></select></div>
+        <button class="btn" style="width:100%" onclick="students.find(x=>x.pin==='${pin}').behaviour=document.getElementById('behVal').value;closeModal();renderPageContent();showToast('Behaviour updated')">Save</button>
+      </div>
+    </div>`;
+}
+
+function openEditMarks() {
+  const list = visibleStudents();
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Enter Slip Test Marks</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>Student PIN</label><select class="select" id="mkPin">${list.map(s => `<option value="${s.pin}">${s.pin} — ${s.name}</option>`).join("")}</select></div>
+        <div class="field"><label>Slip Test 1 (0–100)</label><input class="input" type="number" id="mkVal" min="0" max="100" value="85"></div>
+        <button class="btn" style="width:100%" onclick="const p=document.getElementById('mkPin').value;const v=Number(document.getElementById('mkVal').value);students.find(x=>x.pin===p).slip=v;closeModal();renderPageContent();showToast('Marks updated for '+p)">Save Marks</button>
+      </div>
+    </div>`;
+}
+
+function openEditRecords() {
+  const list = visibleStudents();
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Update Lab Records</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>Student PIN</label><select class="select" id="recPin">${list.map(s => `<option value="${s.pin}">${s.pin} — ${s.name}</option>`).join("")}</select></div>
+        <div class="field"><label>Completed Records</label><select class="select" id="recVal"><option>10/10</option><option>9/10</option><option>8/10</option><option>7/10</option><option>6/10</option><option>5/10</option></select></div>
+        <button class="btn" style="width:100%" onclick="const p=document.getElementById('recPin').value;students.find(x=>x.pin===p).records=document.getElementById('recVal').value;closeModal();renderPageContent();showToast('Record status updated')">Save Status</button>
+      </div>
+    </div>`;
+}
+
+function openAddNotification() {
+  document.getElementById("modalRoot").innerHTML = `
+    <div class="modalback" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modalhead"><h2>Post Department Notification</h2><button class="close" onclick="closeModal()">✕</button></div>
+        <div class="field"><label>Title</label><input class="input" id="ntTitle" placeholder="Notice Title"></div>
+        <div class="field"><label>Message</label><textarea class="textarea" id="ntBody" rows="3" placeholder="Details..."></textarea></div>
+        <button class="btn" style="width:100%" onclick="const t=document.getElementById('ntTitle').value.trim(),b=document.getElementById('ntBody').value.trim();if(t&&b){notificationsData.unshift({id:Date.now(),title:t,body:b,tag:'Department',date:'Today'});closeModal();renderPageContent();showToast('Notice posted');}">Publish Notice</button>
+      </div>
+    </div>`;
+}
+
+function downloadCsvReport() {
+  const list = visibleStudents();
+  const rows = [["Serial", "PIN", "Name", "Section", "DaysPresent", "TotalDays", "Attendance%", "SlipAvg", "Records", "Behaviour", "SemTotal"]];
+  list.forEach(s => {
+    const avg = Number.isFinite(s.slip) ? Math.round((s.slip + s.slip2 + s.slip3) / 3) : "";
+    const tot = Number.isFinite(s.java) ? s.java + s.cn + s.dsc + s.coa : "";
+    rows.push([s.serial, s.pin, `"${s.name}"`, s.section, s.daysPresent, s.totalDays, attPct(s) ?? "", avg, s.records, s.behaviour, tot]);
+  });
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `samskruthi_cse_${session.role.toLowerCase()}_report.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("CSV report downloaded");
+}
+
+// Init & Hash Routing
+window.addEventListener("hashchange", () => {
+  const slug = window.location.hash.replace(/^#\/?/, "");
+  if (!slug || slug === "home") { navigate("home"); return; }
+  const pg = allPages.find(p => p.slug === slug);
+  if (pg) openModule(pg.id);
+});
+
+updateAuthBar();
+updateActiveNav('home');
+renderHomeSections();
+</script>
+</body>
+</html>
